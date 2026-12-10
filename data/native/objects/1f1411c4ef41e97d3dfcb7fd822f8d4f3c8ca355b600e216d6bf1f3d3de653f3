@@ -1,0 +1,98 @@
+[
+  {
+    "doc": "act-1879-5",
+    "anchor": "p-5-a-1",
+    "citation": "1940 Act § 5(a)(1)",
+    "topic": "Open-end companies",
+    "text": "“Open-end company” means a management company which is offering for sale or has outstanding any redeemable security of which it is the issuer.",
+    "order": 0
+  },
+  {
+    "doc": "act-1879-8",
+    "anchor": "p-8-a",
+    "citation": "1940 Act § 8(a)",
+    "topic": "Registration",
+    "text": "An investment company shall be deemed to be registered upon receipt by the Commission of such notification of registration.",
+    "order": 1
+  },
+  {
+    "doc": "act-1879-10",
+    "anchor": "p-10-a",
+    "citation": "1940 Act § 10(a)",
+    "topic": "Board composition",
+    "text": "No registered investment company shall have a board of directors more than 60 per centum of the members of which are persons who are interested persons of such registered company.",
+    "order": 2
+  },
+  {
+    "doc": "act-1879-15",
+    "anchor": "p-15-a",
+    "citation": "1940 Act § 15(a)",
+    "topic": "Advisory contracts",
+    "text": "except pursuant to a written contract",
+    "order": 3
+  },
+  {
+    "doc": "act-1879-36",
+    "anchor": "p-36-b",
+    "citation": "1940 Act § 36(b)",
+    "topic": "Advisory compensation",
+    "text": "a fiduciary duty with respect to the receipt of compensation for services",
+    "order": 4
+  },
+  {
+    "doc": "act-1879-54",
+    "anchor": "p-54-a",
+    "citation": "1940 Act § 54(a)",
+    "topic": "BDC elections",
+    "text": "may elect to be subject to the provisions of sections 55 through 65 by filing with the Commission a notification of election",
+    "order": 5
+  },
+  {
+    "doc": "act-1879-13",
+    "anchor": "p-13-a",
+    "citation": "1940 Act § 13(a)",
+    "topic": "Shareholder approval",
+    "text": "unless authorized by the vote of a majority of its outstanding voting securities",
+    "order": 6
+  },
+  {
+    "doc": "act-1879-22",
+    "anchor": "p-22-e",
+    "citation": "1940 Act § 22(e)",
+    "topic": "Redemptions",
+    "text": "No registered investment company shall suspend the right of redemption",
+    "order": 7
+  },
+  {
+    "doc": "act-1879-55",
+    "anchor": "p-55-a",
+    "citation": "1940 Act § 55(a)",
+    "topic": "BDC asset composition",
+    "text": "assets described in paragraphs (1) through (6) below represent at least 70 per centum of the value of its total assets",
+    "order": 8
+  },
+  {
+    "doc": "act-1879-2",
+    "anchor": "p-2-a-41",
+    "citation": "1940 Act § 2(a)(41)",
+    "topic": "Valuation",
+    "text": "fair value at the end of such quarter, as determined in good faith by the board of directors",
+    "order": 9
+  },
+  {
+    "doc": "act-1879-18",
+    "anchor": "p-18-f-1",
+    "citation": "1940 Act § 18(f)(1)",
+    "topic": "Borrowing",
+    "text": "immediately after any such borrowing there is an asset coverage of at least 300 per centum for all borrowings of such registered company",
+    "order": 10
+  },
+  {
+    "doc": "act-1879-5",
+    "anchor": "p-5-a-2",
+    "citation": "1940 Act § 5(a)(2)",
+    "topic": "Closed-end companies",
+    "text": "“Closed-end company” means any management company other than an open-end company.",
+    "order": 11
+  }
+]

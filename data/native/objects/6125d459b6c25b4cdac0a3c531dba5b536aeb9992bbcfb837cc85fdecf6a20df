@@ -1,0 +1,74 @@
+{
+  "33-11455": {
+    "bdc": "Form N-2 requires BDCs to provide the Item 402 compensation disclosures addressed by this proposal."
+  },
+  "IC-36358": {
+    "interval": "Rule 17a-7 governs eligible cross trades between registered funds and affiliates. The proposal changes pricing, oversight and reporting.",
+    "tender": "Rule 17a-7 governs eligible cross trades between registered funds and affiliates. The proposal changes pricing, oversight and reporting.",
+    "mutual": "Rule 17a-7 governs eligible cross trades between registered funds and affiliates. The proposal changes pricing, oversight and reporting.",
+    "bdc": "The release explains how BDCs may rely on Rule 17a-7 under section 57(i). Its Form N-PORT amendments apply to filers of that form."
+  },
+  "IA-7023": {
+    "interval": "The proposal addresses custody of crypto securities and other investments by regulated funds and separately discusses BDC custody.",
+    "tender": "The proposal addresses custody of crypto securities and other investments by regulated funds and separately discusses BDC custody.",
+    "mutual": "The proposal addresses custody of crypto securities and other investments by regulated funds and separately discusses BDC custody.",
+    "bdc": "The proposal addresses custody of crypto securities and other investments by regulated funds and separately discusses BDC custody."
+  },
+  "33-11444": {
+    "interval": "The proposal would change periodic repurchase offers and liquidity requirements under Rule 23c-3.",
+    "tender": "The multiple-share-class provisions would extend to registered closed-end management investment companies and BDCs.",
+    "bdc": "The multiple-share-class provisions would extend to registered closed-end management investment companies and BDCs."
+  },
+  "33-11443": {
+    "interval": "The proposed performance-fee exemption covers advisers to registered management investment companies and BDCs, with related fund disclosure amendments.",
+    "tender": "The proposed performance-fee exemption covers advisers to registered management investment companies and BDCs, with related fund disclosure amendments.",
+    "mutual": "The proposed performance-fee exemption covers advisers to registered management investment companies and BDCs, with related fund disclosure amendments.",
+    "bdc": "The proposed performance-fee exemption covers advisers to registered management investment companies and BDCs, with related fund disclosure amendments."
+  },
+  "33-11439": {
+    "interval": "The proposal changes proxy solicitation procedures. The release discusses the timing and delivery of materials for fund shareholder meetings.",
+    "tender": "The proposal changes proxy solicitation procedures. The release discusses the timing and delivery of materials for fund shareholder meetings.",
+    "mutual": "The proposal changes proxy solicitation procedures. The release discusses the timing and delivery of materials for fund shareholder meetings.",
+    "bdc": "The proposal changes proxy solicitation procedures. The release discusses the timing and delivery of materials for fund shareholder meetings."
+  },
+  "34-106383": {
+    "interval": "The proposed repeal of Rule 14a-8 expressly includes registered investment companies and BDCs.",
+    "tender": "The proposed repeal of Rule 14a-8 expressly includes registered investment companies and BDCs.",
+    "mutual": "The proposed repeal of Rule 14a-8 expressly includes registered investment companies and BDCs.",
+    "bdc": "The proposed repeal of Rule 14a-8 expressly includes registered investment companies and BDCs."
+  },
+  "IA-6994": {
+    "mutual": "The proposed rescission would affect advisers to covered investment pools, including registered funds used as investment options in government plans."
+  },
+  "34-106246": {
+    "mutual": "The transfer-agent proposal addresses services for mutual funds, including shareholder processing, redemptions and existing exemptions."
+  },
+  "33-11430": {
+    "interval": "The proposed electronic delivery framework covers fund communications and BDCs. It would also change shareholder report transmission for registered closed-end funds.",
+    "tender": "The proposed electronic delivery framework covers fund communications and BDCs. It would also change shareholder report transmission for registered closed-end funds.",
+    "mutual": "The proposed electronic delivery framework covers fund communications and BDCs. It would also change shareholder report transmission for registered closed-end funds.",
+    "bdc": "The proposed electronic delivery framework covers fund communications and BDCs. It would also change shareholder report transmission for registered closed-end funds."
+  },
+  "33-11419": {
+    "bdc": "The filer-status proposal discusses BDC periodic reporting and the accommodations available to eligible smaller issuers."
+  },
+  "33-11418": {
+    "interval": "The release analyzes Rule 415 and Rule 486 for unlisted interval and tender offer funds and would preserve their existing offering framework.",
+    "tender": "The release analyzes Rule 415 and Rule 486 for unlisted interval and tender offer funds and would preserve their existing offering framework.",
+    "bdc": "The proposal includes changes to the Form N-2 offering framework for certain BDCs."
+  },
+  "33-11414": {
+    "bdc": "The proposal addresses BDCs that file Form 10-Q and would permit eligible issuers to choose semiannual reporting."
+  },
+  "IC-35962": {
+    "interval": "The proposal changes reporting for Form N-PORT filers, including registered open-end and closed-end funds. Money market funds generally report on Form N-MFP.",
+    "tender": "The proposal changes reporting for Form N-PORT filers, including registered open-end and closed-end funds. Money market funds generally report on Form N-MFP.",
+    "mutual": "The proposal changes reporting for Form N-PORT filers, including registered open-end and closed-end funds. Money market funds generally report on Form N-MFP."
+  },
+  "IA-6935": {
+    "interval": "The proposed Regulatory Flexibility Act threshold addresses small registered investment companies and BDCs.",
+    "tender": "The proposed Regulatory Flexibility Act threshold addresses small registered investment companies and BDCs.",
+    "mutual": "The proposed Regulatory Flexibility Act threshold addresses small registered investment companies and BDCs.",
+    "bdc": "The proposed Regulatory Flexibility Act threshold addresses small registered investment companies and BDCs."
+  }
+}

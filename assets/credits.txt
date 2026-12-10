@@ -1,0 +1,7 @@
+RegFund imagery and typography
+
+The open-book mark is copied from the RegFund app's RegFundMark asset.
+The reading-room photograph was created for RegFund with OpenAI image generation.
+Art direction: a real-looking open law book on a dark wooden table, warm side light, leatherbound volumes, and shadow on the left for the search panel.
+
+DM Sans and Instrument Serif are self-hosted under the SIL Open Font License. The font licenses are in fonts/.

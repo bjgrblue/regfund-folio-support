@@ -1,0 +1,324 @@
+[
+  {
+    "interpretationPart": 271,
+    "parts": [
+      {
+        "number": "270",
+        "title": "Investment company rules"
+      },
+      {
+        "number": "274",
+        "title": "Investment company forms"
+      }
+    ],
+    "selectedRules": [],
+    "sharedParts": [
+      {
+        "number": "210",
+        "title": "Regulation S-X · Financial statements"
+      },
+      {
+        "number": "229",
+        "title": "Regulation S-K · Disclosure"
+      },
+      {
+        "number": "232",
+        "title": "Regulation S-T · Electronic filings"
+      },
+      {
+        "number": "248",
+        "title": "Privacy, marketing and identity theft"
+      }
+    ],
+    "subtitle": "Fund rules, BDC provisions and forms",
+    "title": "Investment Company Act of 1940"
+  },
+  {
+    "interpretationPart": 276,
+    "parts": [
+      {
+        "number": "275",
+        "title": "Investment adviser rules"
+      },
+      {
+        "number": "279",
+        "title": "Investment adviser forms"
+      }
+    ],
+    "selectedRules": [],
+    "sharedParts": [
+      {
+        "number": "210",
+        "title": "Regulation S-X · Financial statements"
+      },
+      {
+        "number": "248",
+        "title": "Privacy, marketing and identity theft"
+      }
+    ],
+    "subtitle": "Adviser rules and registration forms",
+    "title": "Investment Advisers Act of 1940"
+  },
+  {
+    "interpretationPart": 231,
+    "parts": [
+      {
+        "number": "230",
+        "title": "General rules and regulations"
+      },
+      {
+        "number": "239",
+        "title": "Registration and other forms"
+      },
+      {
+        "number": "227",
+        "title": "Regulation Crowdfunding"
+      }
+    ],
+    "selectedRules": [],
+    "sharedParts": [
+      {
+        "number": "210",
+        "title": "Regulation S-X · Financial statements"
+      },
+      {
+        "number": "229",
+        "title": "Regulation S-K · Disclosure"
+      },
+      {
+        "number": "232",
+        "title": "Regulation S-T · Electronic filings"
+      }
+    ],
+    "subtitle": "Offering rules, registration and exemptions",
+    "title": "Securities Act of 1933"
+  },
+  {
+    "interpretationPart": 241,
+    "parts": [
+      {
+        "number": "240",
+        "title": "General rules and regulations"
+      },
+      {
+        "number": "249",
+        "title": "Exchange Act forms"
+      },
+      {
+        "number": "249b",
+        "title": "Additional Exchange Act forms"
+      },
+      {
+        "number": "242",
+        "title": "Trading and market structure"
+      },
+      {
+        "number": "243",
+        "title": "Regulation FD"
+      },
+      {
+        "number": "244",
+        "title": "Regulation G"
+      },
+      {
+        "number": "245",
+        "title": "Blackout trading restrictions"
+      },
+      {
+        "number": "246",
+        "title": "Credit risk retention"
+      },
+      {
+        "number": "247",
+        "title": "Bank broker exceptions"
+      }
+    ],
+    "selectedRules": [],
+    "sharedParts": [
+      {
+        "number": "210",
+        "title": "Regulation S-X · Financial statements"
+      },
+      {
+        "number": "229",
+        "title": "Regulation S-K · Disclosure"
+      },
+      {
+        "number": "232",
+        "title": "Regulation S-T · Electronic filings"
+      },
+      {
+        "number": "248",
+        "title": "Privacy, marketing and identity theft"
+      }
+    ],
+    "subtitle": "Reporting, trading and proxy rules",
+    "title": "Securities Exchange Act of 1934"
+  },
+  {
+    "interpretationPart": 261,
+    "parts": [
+      {
+        "number": "260",
+        "title": "General rules and regulations"
+      },
+      {
+        "number": "269",
+        "title": "Trust Indenture Act forms"
+      }
+    ],
+    "selectedRules": [],
+    "sharedParts": [],
+    "subtitle": "Indenture qualification and trustee forms",
+    "title": "Trust Indenture Act of 1939"
+  },
+  {
+    "parts": [
+      {
+        "number": "205",
+        "title": "Professional conduct of attorneys"
+      },
+      {
+        "number": "244",
+        "title": "Regulation G"
+      },
+      {
+        "number": "245",
+        "title": "Blackout trading restrictions"
+      }
+    ],
+    "selectedRules": [
+      "270.30a-2",
+      "270.30a-3",
+      "240.13a-14",
+      "240.15d-14"
+    ],
+    "sharedParts": [],
+    "subtitle": "Financial reporting and certifications",
+    "title": "Sarbanes-Oxley Act of 2002"
+  },
+  {
+    "parts": [
+      {
+        "number": "246",
+        "title": "Credit risk retention"
+      },
+      {
+        "number": "255",
+        "title": "Proprietary trading and covered funds"
+      },
+      {
+        "number": "302",
+        "title": "Orderly liquidation of covered brokers or dealers"
+      }
+    ],
+    "selectedRules": [
+      "240.10C-1",
+      "240.10D-1",
+      "240.14a-21"
+    ],
+    "sharedParts": [],
+    "subtitle": "Risk retention, compensation and covered funds",
+    "title": "Dodd-Frank Act"
+  },
+  {
+    "parts": [
+      {
+        "number": "227",
+        "title": "Regulation Crowdfunding"
+      }
+    ],
+    "selectedRules": [
+      "230.144A",
+      "230.251",
+      "230.506"
+    ],
+    "sharedParts": [],
+    "subtitle": "Exempt offerings and crowdfunding",
+    "title": "JOBS Act"
+  },
+  {
+    "parts": [],
+    "selectedRules": [
+      "270.57b-1",
+      "270.60a-1"
+    ],
+    "sharedParts": [],
+    "subtitle": "BDC transactions and affiliates",
+    "title": "Small Business Investment Incentive Act of 1980"
+  },
+  {
+    "parts": [],
+    "selectedRules": [
+      "270.2a51-1",
+      "270.2a51-2",
+      "270.2a51-3",
+      "270.3c-1",
+      "270.3c-5",
+      "270.3c-6"
+    ],
+    "sharedParts": [],
+    "subtitle": "Qualified purchasers and private funds",
+    "title": "National Securities Markets Improvement Act of 1996"
+  },
+  {
+    "parts": [],
+    "selectedRules": [
+      "230.405",
+      "230.415",
+      "230.424",
+      "230.430B",
+      "230.486",
+      "274.11a-1"
+    ],
+    "sharedParts": [],
+    "subtitle": "BDC offering reform",
+    "title": "Small Business Credit Availability Act"
+  },
+  {
+    "parts": [],
+    "selectedRules": [
+      "230.405",
+      "230.415",
+      "230.424",
+      "230.430B",
+      "230.486",
+      "274.11a-1"
+    ],
+    "sharedParts": [],
+    "subtitle": "Section 509 · Closed-end fund offering parity",
+    "title": "Economic Growth, Regulatory Relief, and Consumer Protection Act"
+  },
+  {
+    "parts": [
+      {
+        "number": "300",
+        "title": "Securities Investor Protection Corporation rules"
+      },
+      {
+        "number": "301",
+        "title": "SIPC forms"
+      }
+    ],
+    "selectedRules": [],
+    "sharedParts": [],
+    "subtitle": "Investor protection and SIPC rules",
+    "title": "Securities Investor Protection Act of 1970"
+  },
+  {
+    "parts": [
+      {
+        "number": "1",
+        "title": "General regulations"
+      },
+      {
+        "number": "4",
+        "title": "Commodity pool operators and commodity trading advisors"
+      }
+    ],
+    "selectedRules": [],
+    "sharedParts": [],
+    "subtitle": "Commodity pools and commodity trading advisers",
+    "title": "Commodity Exchange Act"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "sections": [
+    {
+      "id": "library",
+      "title": "Library",
+      "symbol": "books.vertical"
+    },
+    {
+      "id": "rules",
+      "title": "Rulemaking",
+      "symbol": "building.columns"
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "symbol": "calendar"
+    },
+    {
+      "id": "news",
+      "title": "News",
+      "symbol": "newspaper"
+    },
+    {
+      "id": "filings",
+      "title": "SEC Filings",
+      "symbol": "doc.text.magnifyingglass"
+    },
+    {
+      "id": "funds",
+      "title": "Top Funds",
+      "symbol": "chart.bar.xaxis"
+    },
+    {
+      "id": "transactions",
+      "title": "Recent Transactions",
+      "symbol": "arrow.triangle.merge"
+    },
+    {
+      "id": "orders",
+      "title": "Recent Exemptive Orders",
+      "symbol": "checkmark.seal"
+    },
+    {
+      "id": "saved",
+      "title": "Saved",
+      "symbol": "bookmark"
+    }
+  ]
+}
