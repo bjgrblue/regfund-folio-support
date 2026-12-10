@@ -1,0 +1,79 @@
+[
+  {
+    "id": "guggenheim-strategy-iii-2026",
+    "date": "2026-12-09",
+    "title": "Guggenheim proposes moving Strategy Fund III into a short-duration income ETF",
+    "summary": "Guggenheim filed a preliminary proxy statement asking Strategy Fund III shareholders to approve a reorganization into the newly created Guggenheim Short Duration Income ETF. The plan calls for the ETF to take on the fund’s assets and liabilities and distribute ETF shares to its shareholders.",
+    "stage": "Proposed",
+    "vehicle": "Mutual fund",
+    "source": "Guggenheim Funds Trust",
+    "links": [
+      {"title": "Preliminary proxy statement and prospectus · Form N-14", "url": "https://www.sec.gov/Archives/edgar/data/88525/000119312526492233/d187407dn14.htm"}
+    ]
+  },
+  {
+    "id": "western-asset-sbi-mmu-2026",
+    "date": "2026-11-19",
+    "title": "SBI shareholders approve merger into Western Asset Managed Municipals Fund",
+    "summary": "Western Asset Intermediate Muni Fund (SBI) reported that its shareholders approved the merger at their November 18 meeting. The funds expected an early January 2027 closing, subject to applicable requirements and closing conditions. The proxy describes the net-asset-value exchange and treatment of fractional shares.",
+    "stage": "Shareholder approval",
+    "vehicle": "CEF",
+    "source": "Western Asset Intermediate Muni Fund",
+    "links": [
+      {"title": "Issuer announcement of voting results", "url": "https://www.businesswire.com/news/home/20261119295864/en/"},
+      {"title": "Definitive proxy statement and prospectus · Form 424B3", "url": "https://www.sec.gov/Archives/edgar/data/886043/000119312526397702/d142239d424b3.htm"},
+      {"title": "Amended registration statement · Form N-14 8C/A", "url": "https://www.sec.gov/Archives/edgar/data/886043/000119312526394822/d142239dn148ca.htm"}
+    ]
+  },
+  {
+    "id": "icmb-bcic-2026",
+    "date": "2026-11-11",
+    "title": "BCP Investment agrees to acquire Investcorp Credit Management BDC",
+    "summary": "Investcorp Credit Management BDC (ICMB) and BCP Investment Corporation (BCIC) announced a merger agreement. The proposed consideration is tied to 90% of ICMB’s closing net asset value and includes newly issued BCIC shares, with cash payable under the agreement’s terms. The investor presentation explains the proposed structure.",
+    "stage": "Agreement announced",
+    "vehicle": "BDC",
+    "source": "Investcorp Credit Management BDC and BCP Investment Corporation",
+    "links": [
+      {"title": "Joint announcement filed with the SEC · Exhibit 99.1", "url": "https://www.sec.gov/Archives/edgar/data/1578348/000119312526457105/d173515dex991.htm"},
+      {"title": "Merger presentation · Form 425", "url": "https://www.sec.gov/Archives/edgar/data/1578348/000119312526458623/d549347d425.htm"}
+    ]
+  },
+  {
+    "id": "saba-saba-brw-2026",
+    "date": "2026-11-09",
+    "title": "Saba seeks a shareholder vote to combine its two listed income funds",
+    "summary": "Saba Capital Income & Opportunities Fund II (SABA) asked shareholders to approve a reorganization into Saba Capital Income & Opportunities Fund (BRW). Its November 9 proxy set a December 17 shareholder meeting and describes the two funds, the exchange and the board’s reasons for the proposal.",
+    "stage": "Proxy issued",
+    "vehicle": "CEF",
+    "source": "Saba Capital Income & Opportunities Fund",
+    "links": [
+      {"title": "Definitive proxy statement and prospectus · Form 424B5", "url": "https://www.sec.gov/Archives/edgar/data/826020/000121390026117970/ea0311571-01_424b5.htm"}
+    ]
+  },
+  {
+    "id": "blackrock-advantage-growth-2026",
+    "date": "2026-10-30",
+    "title": "BlackRock asks large-cap growth fund shareholders to approve an ETF conversion",
+    "summary": "BlackRock Advantage Large Cap Growth Fund asked shareholders to vote December 18 on a reorganization into iShares Enhanced Large Cap Growth Active ETF. The proxy compares the funds’ investment objectives, trading arrangements and fees.",
+    "stage": "Proxy issued",
+    "vehicle": "Mutual fund",
+    "source": "BlackRock Funds",
+    "links": [
+      {"title": "Shareholder letter and combined prospectus/proxy statement · Form 497", "url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526441834/d156606d497.htm"},
+      {"title": "Registration statement · Form N-14", "url": "https://www.sec.gov/Archives/edgar/data/1761055/000119312526405308/d176575dn14.htm"}
+    ]
+  },
+  {
+    "id": "nuveen-municipal-nmz-2026",
+    "date": "2026-04-27",
+    "title": "Three state municipal funds complete mergers into Nuveen Municipal High Income Opportunity Fund",
+    "summary": "Nuveen reported that its Missouri (NOM), New Jersey (NXJ) and Pennsylvania (NQP) Quality Municipal Income Funds completed their mergers into NMZ before trading opened. Each target fund’s shareholders received NMZ shares based on the funds’ April 24 closing net asset values.",
+    "stage": "Completed",
+    "vehicle": "CEF",
+    "source": "Nuveen",
+    "links": [
+      {"title": "Nuveen closing announcement and exchange ratios · PDF", "url": "https://documents.nuveen.com/Documents/Nuveen/Viewer.aspx?uniqueId=963867c5-fb30-4d9a-91a8-f3ed1b6a6f3b"},
+      {"title": "Joint proxy statement and prospectus · Form 424B3", "url": "https://www.sec.gov/Archives/edgar/data/1266585/000199937125020575/nuveen-424b3_121625.htm"}
+    ]
+  }
+]

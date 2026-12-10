@@ -1,0 +1,66 @@
+{
+  "files": {
+    "amendments.json": {
+      "bytes": 168894,
+      "sha256": "ed52f8cfe46c93f25a747375ac77f673fa5bed7e6158ade2e782784915fb1ba4"
+    },
+    "edition.json": {
+      "bytes": 14711,
+      "sha256": "95bbfd42c7726ac8e19ce68547888114e745e79794922724c9c5168f88aa7d34"
+    },
+    "excerpts.json": {
+      "bytes": 3194,
+      "sha256": "1f1411c4ef41e97d3dfcb7fd822f8d4f3c8ca355b600e216d6bf1f3d3de653f3"
+    },
+    "exemptive-orders.json": {
+      "bytes": 35544,
+      "sha256": "6afe5c5157a60039419c6c831f5df60e7837df4daec1d04b65f7122acfe7eb91"
+    },
+    "filingSearches.json": {
+      "bytes": 299,
+      "sha256": "d223a3c55d538da1dfdaffb87d4c80894b2019f1f494a51928f1fe92264ed1f3"
+    },
+    "library.sqlite": {
+      "bytes": 73822208,
+      "sha256": "6cca492c84f496ad5452c2f3817a1490368af4e36c27acc61b59b3d3d6660819"
+    },
+    "navigation.json": {
+      "bytes": 907,
+      "sha256": "559e8276cf3ad011a8ffb16e1198f523acb02e4771fe2daa75bd610264845104"
+    },
+    "news.json": {
+      "bytes": 42219,
+      "sha256": "ee56479cc1586950a301646c87c394784cdd5bd5b3a9b6fd5068a2bd01106644"
+    },
+    "proposalVehicles.json": {
+      "bytes": 6510,
+      "sha256": "6125d459b6c25b4cdac0a3c531dba5b536aeb9992bbcfb837cc85fdecf6a20df"
+    },
+    "recentTransactions.json": {
+      "bytes": 5414,
+      "sha256": "25798a0aa75821e3d184509baaba9e1bb5088887ee29bd497cdcaa28fa91dc78"
+    },
+    "ruleStatutes.json": {
+      "bytes": 7128,
+      "sha256": "367cb48bd9e6abd6783f657a97f50e1d141ab32c327ac2a10a8cde45a58b4b1f"
+    },
+    "rulearchive.sqlite": {
+      "bytes": 2711552,
+      "sha256": "bfb5a54d9ee3a39ff9dcf434d367195336f07415ce6c4239c8a13da7ac994afc"
+    },
+    "rulemaking.json": {
+      "bytes": 40839,
+      "sha256": "43fd3c2b91f20e97b05045d865f8d3d4f14b797970b70c2cce76fcdf026990f1"
+    },
+    "sources.sqlite": {
+      "bytes": 2203648,
+      "sha256": "6b71df6cfff785d2188eac44d8f7f9e55e464a89239d21079aab38090077ee44"
+    },
+    "topFunds.json": {
+      "bytes": 78492,
+      "sha256": "36e3c6e5e70e83a76f5a90fcbd8d6de2d7a41d2b2889beda3ac8b360295c50f5"
+    }
+  },
+  "revision": "d18ea37b11bd12396db4e779f37b1d9583ba66654556db421c495d76ad1aa048",
+  "schema": 1
+}

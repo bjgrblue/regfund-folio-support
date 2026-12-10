@@ -1,0 +1,69 @@
+name: Refresh and publish RegFund
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: regfund-publication
+  cancel-in-progress: false
+permissions: {}
+
+jobs:
+  assemble:
+    runs-on: macos-15
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore previous feed inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/regfund-state"
+          remote_ref="$(git ls-remote --heads origin refs/heads/regfund-inventory)"
+          if [[ -n "$remote_ref" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/regfund-inventory
+            git worktree add --detach "$state" FETCH_HEAD
+            test -f "$state/inventory/live/news.json"
+          else
+            git worktree add --orphan -b regfund-inventory "$state"
+          fi
+      - name: Refresh, export and validate both editions
+        run: python publisher/cloud.py --state "$RUNNER_TEMP/regfund-state" --output "$RUNNER_TEMP/regfund-pages"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/regfund-pages
+      - name: Persist the validated inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/regfund-state"
+          git add -A -- inventory
+          # An empty last-objects directory is normal when the content matches main.
+          git add -A -- .
+          if ! git diff --cached --quiet; then
+            git -c user.name='RegFund publisher' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update RegFund feed inventory'
+            git push origin HEAD:refs/heads/regfund-inventory
+          fi
+  deploy:
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy website and native content feed
+        id: publish
+        uses: actions/deploy-pages@v4
