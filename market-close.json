@@ -1,0 +1,11 @@
+{
+  "sessionDate": "2026-12-09",
+  "source": "Associated Press",
+  "sourceURL": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-462bbf048c25bf89daa57e629a7ef3ca",
+  "quotes": [
+    {"symbol": "SPX", "close": 7258.07, "change": 0.99},
+    {"symbol": "DJI", "close": 50735.17, "change": -3.63},
+    {"symbol": "IXIC", "close": 24063.38, "change": 37.28},
+    {"symbol": "RUT", "close": 2734.85, "change": 18.36}
+  ]
+}
