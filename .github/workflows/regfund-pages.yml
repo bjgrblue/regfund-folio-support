@@ -54,6 +54,28 @@ jobs:
             git -c user.name='RegFund publisher' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update RegFund feed inventory'
             git push origin HEAD:refs/heads/regfund-inventory
           fi
+      - name: Publish the same research edition for ChatGPT Sites
+        shell: bash
+        run: |
+          set -euo pipefail
+          public_data="$RUNNER_TEMP/regfund-pages/data"
+          delivery="$RUNNER_TEMP/regfund-delivery"
+          test -s "$public_data/publication.json"
+          test -s "$public_data/native/manifest.json"
+          remote_ref="$(git ls-remote --heads origin refs/heads/regfund-data)"
+          if [[ -n "$remote_ref" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/regfund-data
+            git worktree add --detach "$delivery" FETCH_HEAD
+          else
+            git worktree add --orphan -b regfund-data "$delivery"
+          fi
+          mkdir -p "$delivery/data"
+          rsync -a --delete "$public_data/" "$delivery/data/"
+          git -C "$delivery" add -A -- data
+          if ! git -C "$delivery" diff --cached --quiet; then
+            git -C "$delivery" -c user.name='RegFund publisher' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Publish the validated RegFund research edition'
+            git -C "$delivery" push origin HEAD:refs/heads/regfund-data
+          fi
   deploy:
     needs: assemble
     runs-on: ubuntu-latest
