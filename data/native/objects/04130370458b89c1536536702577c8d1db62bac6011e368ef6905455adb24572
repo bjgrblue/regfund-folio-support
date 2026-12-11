@@ -1,0 +1,413 @@
+{
+  "sections": [
+    {
+      "id": "library",
+      "title": "Library",
+      "symbol": "books.vertical"
+    },
+    {
+      "id": "rules",
+      "title": "Rulemaking",
+      "symbol": "building.columns"
+    },
+    {
+      "id": "news",
+      "title": "News",
+      "symbol": "newspaper"
+    },
+    {
+      "id": "filings",
+      "title": "SEC Filings",
+      "symbol": "doc.text.magnifyingglass"
+    },
+    {
+      "id": "funds",
+      "title": "Top Funds",
+      "symbol": "chart.bar.xaxis"
+    },
+    {
+      "id": "transactions",
+      "title": "Recent Transactions",
+      "symbol": "arrow.triangle.merge"
+    },
+    {
+      "id": "orders",
+      "title": "Recent Exemptive Orders",
+      "symbol": "checkmark.seal"
+    },
+    {
+      "id": "forms",
+      "title": "Forms",
+      "symbol": "doc.on.doc"
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "symbol": "calendar"
+    },
+    {
+      "id": "saved",
+      "title": "Saved",
+      "symbol": "bookmark"
+    }
+  ],
+  "forms": [
+    {
+      "id": "form-n-1a",
+      "number": "N-1A",
+      "vehicles": [
+        "Mutual Fund"
+      ],
+      "summary": "A mutual fund uses this registration statement for its open-end fund registration and public offering. It includes the prospectus and statement of additional information.",
+      "title": "Registration form for open-end management investment companies",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form-n-1a.pdf",
+      "updated": "Dec. 2024"
+    },
+    {
+      "id": "form-n-2",
+      "number": "N-2",
+      "vehicles": [
+        "Closed-End Fund",
+        "BDC"
+      ],
+      "summary": "A closed-end fund uses this form to register under the Investment Company Act or offer securities under the Securities Act. A BDC uses it for a registered securities offering.",
+      "title": "Registration statement for closed-end management investment companies",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-2.pdf",
+      "updated": "Dec. 2024"
+    },
+    {
+      "id": "form-n-14",
+      "number": "N-14",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund",
+        "BDC"
+      ],
+      "summary": "Registers securities issued in a covered business combination, including a qualifying fund merger or exchange offer. The acquiring fund or BDC is the registrant.",
+      "title": "Form for the registration of securities issued in business combination transactions by investment companies and business development companies",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-14.pdf",
+      "updated": "July 2023"
+    },
+    {
+      "id": "form-n-8a",
+      "number": "N-8A",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund"
+      ],
+      "summary": "Notifies the SEC that a fund is registering as an investment company under section 8(a) of the Investment Company Act.",
+      "title": "Notification of registration filed pursuant to Section 8(a) of Investment Company Act of 1940",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-8a.pdf",
+      "updated": "Dec. 2001"
+    },
+    {
+      "id": "form-n-8f",
+      "number": "N-8F",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund",
+        "BDC"
+      ],
+      "summary": "An eligible registered fund applies for deregistration after a merger, liquidation, abandonment of registration or conversion to BDC status. In a BDC conversion, this addresses the former registration.",
+      "title": "Application for deregistration of certain registered investment companies",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-8f.pdf",
+      "updated": "Sept. 2010"
+    },
+    {
+      "id": "form-n-6f",
+      "number": "N-6F",
+      "vehicles": [
+        "BDC"
+      ],
+      "summary": "A company intending to become a BDC may use this notice before filing its election on Form N-54A.",
+      "title": "Notice of intent to elect to be subject to Sections 55-65 of the Investment Company Act of 1940",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-6f.pdf",
+      "updated": "March 2001"
+    },
+    {
+      "id": "form-n-54a",
+      "number": "N-54A",
+      "vehicles": [
+        "BDC"
+      ],
+      "summary": "The company elects regulation as a business development company under the Investment Company Act.",
+      "title": "Notification of election to be subject to Sections 55-65 of the Investment Company Act of 1940",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-54a.pdf",
+      "updated": "Oct. 2003"
+    },
+    {
+      "id": "form-n-54c",
+      "number": "N-54C",
+      "vehicles": [
+        "BDC"
+      ],
+      "summary": "A business development company notifies the SEC that it is withdrawing its BDC election.",
+      "title": "Notification of withdrawal of election to be subject to Sections 55-65 of the Investment Company Act of 1940",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-54c.pdf",
+      "updated": "Jan. 2024"
+    },
+    {
+      "id": "form-n-cen",
+      "number": "N-CEN",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund"
+      ],
+      "summary": "Registered funds report annual census information about their operations, activities and service providers.",
+      "title": "Annual Report for Registered Investment Companies",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-cen.pdf",
+      "updated": "Dec. 2025"
+    },
+    {
+      "id": "form-n-csr",
+      "number": "N-CSR",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund"
+      ],
+      "summary": "Registered management funds use this report to file shareholder reports, financial statements, certifications and other required disclosures.",
+      "title": "Certified shareholder report of registered management investment companies",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-csr.pdf",
+      "updated": "Dec. 2024"
+    },
+    {
+      "id": "form-n-port",
+      "number": "N-PORT",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund"
+      ],
+      "summary": "Reports portfolio holdings and other information about registered management funds. The form excludes money market funds and small business investment companies.",
+      "title": "Monthly Portfolio Investments Report",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-port.pdf",
+      "updated": "Dec. 2023"
+    },
+    {
+      "id": "form-n-px",
+      "number": "N-PX",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund"
+      ],
+      "summary": "Registered management funds disclose their proxy voting records for the reporting year. The fund requirement excludes small business investment companies registered on Form N-5.",
+      "title": "Annual Report of Proxy Voting Record of Registered Management Investment Company",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formnpx.pdf",
+      "updated": "July 2024"
+    },
+    {
+      "id": "form-n-mfp",
+      "number": "N-MFP",
+      "vehicles": [
+        "Mutual Fund"
+      ],
+      "summary": "Money market funds operating under Rule 2a-7 report portfolio holdings and related information each month.",
+      "title": "Monthly Schedule of Portfolio Holdings of Money Market Funds",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-mfp.pdf",
+      "updated": "Dec. 2024"
+    },
+    {
+      "id": "form-n-cr",
+      "number": "N-CR",
+      "vehicles": [
+        "Mutual Fund"
+      ],
+      "summary": "Money market funds operating under Rule 2a-7 report the specified material events covered by the form.",
+      "title": "Current Report, Money Market Fund Material Events",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-cr.PDF",
+      "updated": "June 2024"
+    },
+    {
+      "id": "form-n-rn",
+      "number": "N-RN",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund",
+        "BDC"
+      ],
+      "summary": "Non-money-market open-end funds use this form for specified liquidity events. Covered open-end funds, closed-end funds and BDCs use it for applicable value-at-risk events under Rule 18f-4.",
+      "title": "Current Report For Registered Management Investment Companies and Business Development Companies",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-rn.pdf",
+      "updated": "Aug. 2022"
+    },
+    {
+      "id": "form-n-23c-3",
+      "number": "N-23c-3",
+      "vehicles": [
+        "Closed-End Fund",
+        "BDC"
+      ],
+      "summary": "A closed-end fund or BDC reports a repurchase offer made under Rule 23c-3, including an interval fund’s periodic offer.",
+      "title": "Notification of repurchase offer",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-23c-3.pdf",
+      "updated": "Oct. 2003"
+    },
+    {
+      "id": "form-n-18f-1",
+      "number": "N-18f-1",
+      "vehicles": [
+        "Mutual Fund"
+      ],
+      "summary": "An open-end fund with the right to redeem shares in kind may elect under Rule 18f-1 to pay limited redemption amounts in cash.",
+      "title": "Notification of election pursuant to Rule 18f-1 under the Investment Company Act of 1940",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-18f-1.pdf",
+      "updated": "Jan. 2012"
+    },
+    {
+      "id": "form-n-17f-1",
+      "number": "N-17f-1",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund",
+        "BDC"
+      ],
+      "summary": "Used for the accountant’s examination of fund assets held by a national securities exchange member under Rule 17f-1. Section 59 extends section 17(f) custody requirements to BDCs.",
+      "title": "Certificate of accounting of securities and similar investments of a management investment company in the custody of members of national securities exchanges",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-17f-1.pdf",
+      "updated": "Feb. 2024"
+    },
+    {
+      "id": "form-n-17f-2",
+      "number": "N-17f-2",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund",
+        "BDC"
+      ],
+      "summary": "Used for the accountant’s examination when a fund maintains custody of its own assets under Rule 17f-2. Section 59 extends section 17(f) custody requirements to BDCs.",
+      "title": "Certificate of accounting of securities and similar investments in the custody of management investment companies",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/formn-17f-2.pdf",
+      "updated": "Jan. 2024"
+    },
+    {
+      "id": "form-24f-2",
+      "number": "24F-2",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund"
+      ],
+      "summary": "Reports securities sales and calculates the annual registration fee under Rule 24f-2. Among closed-end funds, the instructions cover interval funds making periodic offers under Rule 23c-3(b).",
+      "title": "Annual notice of securities sold pursuant to Rule 24-f2 (with amendments adopted in 2024 RILAs release)",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form24f-2.pdf",
+      "updated": "Sept. 2024"
+    },
+    {
+      "id": "form-10-k",
+      "number": "10-K",
+      "vehicles": [
+        "BDC"
+      ],
+      "summary": "An Exchange Act reporting BDC files its annual report, including audited financial statements and management’s discussion of results.",
+      "title": "Annual report pursuant to Section 13 or 15(d)",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form10-k.pdf",
+      "updated": "Feb. 2025"
+    },
+    {
+      "id": "form-10-q",
+      "number": "10-Q",
+      "vehicles": [
+        "BDC"
+      ],
+      "summary": "An Exchange Act reporting BDC files its quarterly financial information and required disclosures on this form.",
+      "title": "General form for quarterly reports under Section 13 or 15(d)",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form10-q.pdf",
+      "updated": "Feb. 2025"
+    },
+    {
+      "id": "form-8-k",
+      "number": "8-K",
+      "vehicles": [
+        "BDC"
+      ],
+      "summary": "A reporting BDC discloses specified material events between periodic reports when an item of Form 8-K applies.",
+      "title": "Current report pursuant to Section 13 or 15(d)",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form8-k.pdf",
+      "updated": "Feb. 2025"
+    },
+    {
+      "id": "form-12b-25",
+      "number": "12b-25",
+      "vehicles": [
+        "Mutual Fund",
+        "Closed-End Fund",
+        "BDC"
+      ],
+      "summary": "Notifies the SEC of a late covered report. These include Forms N-CEN and N-CSR for registered funds and Forms 10-K and 10-Q for reporting BDCs.",
+      "title": "Notification of late filing",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form12b-25.pdf",
+      "updated": "Jan. 2019"
+    },
+    {
+      "id": "form-8-a",
+      "number": "8-A",
+      "vehicles": [
+        "Closed-End Fund",
+        "BDC"
+      ],
+      "summary": "An eligible issuer uses the short-form registration statement to register a class of securities under Exchange Act section 12, including in connection with an exchange listing.",
+      "title": "Registration of certain classes of securities pursuant to Section 12(b) or (g)",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form8a.pdf",
+      "updated": "May 2019"
+    },
+    {
+      "id": "form-10",
+      "number": "10",
+      "vehicles": [
+        "BDC"
+      ],
+      "summary": "A BDC can use this general registration statement to register a class of securities under Exchange Act section 12.",
+      "title": "General form for registration of securities pursuant to Section 12(b) or (g)",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form10.pdf",
+      "updated": "Feb. 2021"
+    },
+    {
+      "id": "form-1-e",
+      "number": "1-E",
+      "vehicles": [
+        "BDC"
+      ],
+      "summary": "An eligible BDC relying on Regulation E uses this notification for a securities offering exempt from Securities Act registration under that regulation.",
+      "title": "Notification under Regulation E",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form1-e.pdf",
+      "updated": "Aug. 2001"
+    },
+    {
+      "id": "form-2-e",
+      "number": "2-E",
+      "vehicles": [
+        "BDC"
+      ],
+      "summary": "A BDC that has offered securities under Regulation E reports sales and the use of proceeds as required by Rule 609.",
+      "title": "Report of sales pursuant to Rule 609 of Regulation E",
+      "sourceURL": "https://www.sec.gov/submit-filings/forms-index",
+      "url": "https://www.sec.gov/files/form2-e.pdf",
+      "updated": "Feb. 2024"
+    }
+  ]
+}
