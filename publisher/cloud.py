@@ -145,6 +145,9 @@ def validate_site(site):
         if path.stat().st_size != ref["bytes"] or publish_edition.checksum(path) != ref["sha256"]:
             raise ValueError(f"Native resource checksum mismatch: {path}")
     navigation = read(data / "native/objects" / native["files"]["navigation.json"]["sha256"])
+    if catalog["navigation"] != navigation["sections"] or [
+            s["id"] for s in navigation["sections"][-3:]] != ["forms", "history", "saved"]:
+        raise ValueError("Browser and native section order must agree and end with Forms, History, Saved")
     forms = navigation["forms"]
     refresh_forms.check_catalog(forms)
     browser_forms = read(shard(catalog["sections"]["forms"]["path"]))
