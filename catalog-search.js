@@ -53,11 +53,11 @@ function citationKey(raw) {
   return section ? "act-1879-" + section[1] : "";
 }
 
-async function postings(term, bucketPaths) {
+async function postings(term, bucketPaths, readJson) {
   const path = bucketPaths[bucket(term)];
   const matches = new Set();
   if (!path) return matches;
-  const terms = await load(path);
+  const terms = await readJson(path);
   // The native linked-source index accepts token prefixes. Every term of two or
   // more characters that shares this prefix lives in this same bucket.
   const keys = term.length > 1 ? Object.keys(terms).filter(key => key.startsWith(term))
@@ -70,12 +70,12 @@ async function postings(term, bucketPaths) {
 }
 
 /** Search citation, title, metadata, provision text, archived documents, and indexed linked-source terms. */
-export async function searchCatalog(catalog, query, {limit = 60, section = null} = {}) {
+export async function searchCatalog(catalog, query, {limit = 60, section = null, readJson = load} = {}) {
   const phrase = normalize(query);
   if (!phrase) return [];
   const terms = [...new Set(phrase.split(" "))];
-  const [records, paths] = await Promise.all([load(catalog.search.index), load(catalog.search.terms)]);
-  const bodies = await Promise.all(terms.map(term => postings(term, paths)));
+  const [records, paths] = await Promise.all([readJson(catalog.search.index), readJson(catalog.search.terms)]);
+  const bodies = await Promise.all(terms.map(term => postings(term, paths, readJson)));
   const exactId = citationKey(query);
   const results = [];
   records.forEach((record,index) => {

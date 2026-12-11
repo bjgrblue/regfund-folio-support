@@ -1,5 +1,8 @@
 const app = document.querySelector("#main");
 const status = document.querySelector("#announce");
+const pathRoutes = document.documentElement.dataset.routes === "paths";
+const pageSize = 40;
+const appBase = new URL(".", import.meta.url);
 const localKey = "regfund.web.saved.v1";
 const favoriteFundPrefix = "regfund.web.favorite.v1.";
 const color = {
@@ -117,22 +120,48 @@ const safeUrl = (raw) => {
     return "";
   }
 };
-const href = (id, args = {}) => {
-  const qs = new URLSearchParams(
-    Object.entries(args).filter(([, v]) => v !== undefined && v !== null && String(v) !== ""),
-  );
-  return "#" + encodeURIComponent(id) + (qs.size ? "?" + qs : "");
-};
-function currentRoute() {
-  const hash = location.hash.slice(1);
-  const [raw, qs] = hash.split("?");
-  let key;
-  try {
-    key = decodeURIComponent(raw || "home");
-  } catch {
-    key = "home";
+function href(key, args = {}) {
+  const params = new URLSearchParams(Object.entries(args).filter(([, value]) => value != null && value !== ""));
+  if (!pathRoutes) return "#" + key + (params.size ? "?" + params : "");
+  if (key === "read") {
+    const path = "/read/" + encodeURIComponent(args.s) + "/" + encodeURIComponent(args.id) + "/";
+    return path + (args.anchor ? "#passage-" + encodeURIComponent(args.anchor) : "");
   }
-  return { key, params: Object.fromEntries(new URLSearchParams(qs || "")) };
+  const path = key === "home" ? "/" : "/" + key + "/";
+  const page = Number(params.get("page"));
+  params.delete("page");
+  // The public page number belongs in the URL. Search and filter terms stay in the fragment.
+  return path + (Number.isSafeInteger(page) && page > 1 ? "?page=" + page : "") +
+    (params.size ? "#" + params : "");
+}
+function legacyRoute() {
+  const match = /^#([a-z]+)(?:\?(.*))?$/.exec(location.hash);
+  if (!match || (!["home", "read", "search"].includes(match[1]) && !Object.hasOwn(descriptions, match[1]))) return null;
+  return {key: match[1], params: Object.fromEntries(new URLSearchParams(match[2]))};
+}
+function currentRoute() {
+  if (!pathRoutes) return legacyRoute() || {key: "home", params: {}};
+  const [key = "home", section, id] = location.pathname.split("/").filter(Boolean);
+  const fragment = location.hash.slice(1);
+  if (key === "read") {
+    let anchor = "";
+    if (fragment.startsWith("passage-")) {
+      try { anchor = decodeURIComponent(fragment.slice(8)); } catch { /* Malformed text fragment. */ }
+    }
+    return {key, params: {s: decodeURIComponent(section || ""), id: decodeURIComponent(id || ""), anchor}};
+  }
+  const params = fragment.includes("=") ? Object.fromEntries(new URLSearchParams(fragment)) : {};
+  const page = new URLSearchParams(location.search).get("page");
+  if (page) params.page = page;
+  return {key, params};
+}
+function openLegacyRoute() {
+  const route = pathRoutes && legacyRoute();
+  if (!route) return false;
+  if (route.key === "read" && (!route.params.id || !route.params.s)) return false;
+  // A full navigation obtains the corresponding public document and its metadata.
+  location.replace(href(route.key, route.params));
+  return true;
 }
 const recordHref = (r, anchor = "") => href("read", { s: r.section, id: r.id, anchor });
 function link(id, text, cls = "", args = {}) {
@@ -155,7 +184,7 @@ let catalog = null,
   pageToken = 0,
   currentQuery = "",
   sectionFilters = {},
-  maxShown = 40,
+  maxShown = pageSize,
   activeRecord = null,
   lastChecked = 0,
   refreshJob = null,
@@ -333,7 +362,7 @@ function home() {
     .join("");
   return `<section class="home-screen" aria-labelledby="home-title">
     <div class="home-search">
-      <h1 id="home-title"><img src="./assets/regfund-mark.png" width="84" height="84" alt="">RegFund</h1>
+      <h1 id="home-title"><img src="${new URL("assets/regfund-mark.png", appBase).pathname}" width="84" height="84" alt="">RegFund</h1>
       ${searchForm("", true)}
       <nav class="library-shortcuts" aria-labelledby="home-library-title"><h2 id="home-library-title">Research library</h2>${shortcuts}</nav>
     </div>
@@ -414,7 +443,7 @@ function pending() {
 }
 function readJson(path) {
   if (!readCache.has(path)) {
-    const promise = fetch(path)
+    const promise = fetch(new URL(path, appBase))
       .then((r) => {
         if (!r.ok) throw new Error("Research file unavailable");
         return r.json();
@@ -515,9 +544,10 @@ function filterList(rows, k, ignoreYear = false) {
 }
 function resultRow(r) {
   const sub = citation(r);
+  const external = (r.section === "funds" || r.section === "filings") && safeUrl(r.url);
   const destination =
-    r.section === "funds" && safeUrl(r.url)
-      ? 'href="' + e(safeUrl(r.url)) + '" target="_blank" rel="noopener noreferrer"'
+    external
+      ? 'href="' + e(external) + '" target="_blank" rel="noopener noreferrer"'
       : 'href="' + e(recordHref(r)) + '"';
   const tags = r.category
     ? [r.category, r.vehicle, "#" + r.vehicleRank + " in vehicle"].filter(Boolean).join(" · ")
@@ -532,7 +562,7 @@ function resultRow(r) {
     '</div><div class="result-title"><h2>' +
     e(r.title) +
     "</h2>" +
-    icon(r.section === "funds" ? "external" : "right", "small") +
+    icon(external ? "external" : "right", "small") +
     "</div>" +
     (r.formalTitle && r.formalTitle !== r.title
       ? '<p class="formal">' + e(r.formalTitle) + "</p>"
@@ -551,15 +581,15 @@ function fundRow(r) {
     ${resultRow(r)}
   </div>`;
 }
-function fundGroups(favorites, ranked) {
-  const empty = favoriteFunds.size && ranked.length < listedRows.length
+function fundGroups(favorites, ranked, emptyMatch) {
+  const empty = favoriteFunds.size && emptyMatch
     ? "No favorites match these filters." : "Star a fund below to keep it here.";
   return `<section id="fund-favorites" aria-labelledby="fund-favorites-label">
     <h2 id="fund-favorites-label" class="fund-group-title">Favorites <span>${favorites.length}</span></h2>
     ${favorites.length ? favorites.map(fundRow).join("") : '<p class="favorites-empty">' + empty + '</p>'}
   </section>` + (ranked.length ? `<section id="fund-ranked" aria-labelledby="fund-ranked-label">
     <h2 id="fund-ranked-label" class="fund-group-title">Ranked funds</h2>
-    ${ranked.slice(0, maxShown).map(fundRow).join("")}
+    ${ranked.map(fundRow).join("")}
   </section>` : "");
 }
 let listedRows = [],
@@ -743,7 +773,7 @@ let scopedIds = null,
   scopeVersion = 0,
   scopeTimer = null;
 function loadSearch() {
-  searchJob ||= import("./catalog-search.js").catch((err) => {
+  searchJob ||= import("./catalog-search.js?v=6d9c8e172da1").catch((err) => {
     searchJob = null;
     throw err;
   });
@@ -764,7 +794,7 @@ async function updateScopedResults() {
   scopeTimer = setTimeout(async () => {
     try {
       const { searchCatalog } = await loadSearch();
-      const records = await searchCatalog(catalog, query, { section: key, limit: Infinity });
+      const records = await searchCatalog(catalog, query, { section: key, limit: Infinity, readJson });
       if (version !== scopeVersion || key !== listKey) return;
       scopedIds = new Set(records.map((r) => r.id));
       renderRows();
@@ -796,12 +826,31 @@ function proposalTimeline(rows) {
     "</div>"
   );
 }
+function pageLinks(section, start, shown, total, publicPages) {
+  const links = [];
+  if (publicPages && start > 0) {
+    links.push(link(section, "Previous page", "action-btn", {page: start / pageSize}));
+  }
+  if (start + shown < total) {
+    if (publicPages) {
+      const next = href(section, {page: 1 + (start + shown) / pageSize});
+      links.push('<a class="action-btn" role="button" data-more href="' + e(next) + '">Show more results</a>');
+    } else links.push('<button class="action-btn" data-more>Show more results</button>');
+  }
+  return links.length ? '<nav class="load-wrap" aria-label="Results pages">' + links.join(" ") + '</nav>' : "";
+}
 function renderRows() {
   if (!document.querySelector("#list-area")) return;
   cancelFundFlight?.();
   const found = filterList(listedRows, listKey);
   const isFunds = listKey === "funds";
   const ranked = isFunds ? found.filter(r => !favoriteFunds.has(r.id)) : found;
+  const publicPages = pathRoutes && !["search", "saved"].includes(listKey) &&
+    Object.entries(sectionFilters).every(([key, value]) => key === "page" || !value);
+  const totalPages = Math.max(1, Math.ceil(ranked.length / pageSize));
+  const page = publicPages ? Math.min(totalPages, Math.max(1, Number(sectionFilters.page) || 1)) : 1;
+  const start = (page - 1) * pageSize;
+  const visible = ranked.slice(start, start + maxShown);
   document.querySelector("#list-area").innerHTML =
     (listKey === "history"
       ? yearChart(filterList(listedRows, listKey, true))
@@ -820,8 +869,8 @@ function renderRows() {
         "Export CSV</button>"
       : "") +
     '</div><div class="list">' +
-    (isFunds && found.length ? fundGroups(found.filter(r => favoriteFunds.has(r.id)), ranked)
-      : found.slice(0, maxShown).map(resultRow).join("")) +
+    (isFunds && found.length ? fundGroups(found.filter(r => favoriteFunds.has(r.id)), visible, found.length < listedRows.length)
+      : visible.map(resultRow).join("")) +
     (!found.length
       ? '<p class="empty">' +
         (listKey === "saved" && !listedRows.length
@@ -830,9 +879,7 @@ function renderRows() {
         "</p>"
       : "") +
     "</div>" +
-    (ranked.length > maxShown
-      ? '<div class="load-wrap"><button class="action-btn" data-more>Show more results</button></div>'
-      : "");
+    pageLinks(listKey, start, maxShown, ranked.length, publicPages);
 }
 function mountList(k, rows) {
   rows = activeRows(rows);
@@ -891,7 +938,7 @@ function safeArticle(html) {
           child.target = "_blank";
           child.rel = "noopener noreferrer";
         } else if (/^#[\w.-]+$/.test(url)) {
-          child.href = location.hash;
+          child.href = pathRoutes ? "#passage-" + url.slice(1) : location.hash;
           child.dataset.passage = url.slice(1);
         }
       }
@@ -1052,18 +1099,19 @@ async function render(keepState = false) {
   scopeVersion++;
   clearTimeout(scopeTimer);
   const token = ++pageToken;
+  const hasPublicContent = app.hasAttribute("data-ssr");
   const r = currentRoute(),
     k = r.key;
   if (!keepState) {
     sectionFilters = { ...r.params };
-    maxShown = 40;
+    maxShown = pageSize;
     activeRecord = null;
   }
   currentQuery = r.params.q || "";
   document.body.classList.toggle("is-home", k === "home");
   document.querySelector(".home-help").open = false;
   renderMenus();
-  document.title = (k === "read" ? "Record" : title(k)) + " | RegFund";
+  if (!pathRoutes) document.title = (k === "read" ? "Record" : title(k)) + " | RegFund";
   try {
     if (!knownRoute(k)) {
       app.innerHTML = routeError();
@@ -1078,7 +1126,7 @@ async function render(keepState = false) {
       return;
     }
     if (k === "read") {
-      if (!keepState) app.innerHTML = '<div class="wrap page">' + pending() + "</div>";
+      if (!keepState && !hasPublicContent) app.innerHTML = '<div class="wrap page">' + pending() + "</div>";
       const rec = await findRecord(r.params.s, r.params.id);
       if (!routeAlive(token)) return;
       if (!rec) {
@@ -1094,35 +1142,33 @@ async function render(keepState = false) {
       if (!routeAlive(token)) return;
       activeRecord = rec;
       app.innerHTML = detailView(rec, d);
-      document.title = rec.title + " | RegFund";
+      if (!pathRoutes) document.title = rec.title + " | RegFund";
       moveToAnchor(r.params.anchor);
       return;
     }
     const isSearch = k === "search";
     if (isSearch && !keepState) {
       sectionFilters = {};
-      maxShown = 40;
+      maxShown = pageSize;
     }
+    const listPage = () => page(k, (isSearch ? searchForm(currentQuery) : "") + '<div id="results">' + pending() + "</div>");
     if (keepState && document.querySelector("#results")) {
       // Navigation labels also belong to the edition and may have been renamed.
       const introPanel = app.querySelector(".page-intro");
       if (introPanel) introPanel.outerHTML = intro(k);
       const crumb = app.querySelector('.crumbs [aria-current="page"]');
       if (crumb) crumb.textContent = title(k);
-    } else
-      app.innerHTML = page(
-        k,
-        (isSearch ? searchForm(currentQuery) : "") + '<div id="results">' + pending() + "</div>",
-      );
+    } else if (!hasPublicContent) app.innerHTML = listPage();
     let rows;
     if (isSearch) {
       if (!currentQuery.trim()) {
+        if (hasPublicContent) app.innerHTML = listPage();
         document.querySelector("#results").innerHTML =
           '<p class="empty">Enter a citation, fund name, or research topic.</p>';
         return;
       }
       const { searchCatalog } = await loadSearch();
-      rows = await searchCatalog(catalog, currentQuery, { limit: Infinity });
+      rows = await searchCatalog(catalog, currentQuery, { limit: Infinity, readJson });
     } else if (k === "saved") {
       const groups = options(Object.values(localSaved).map((s) => s.section));
       rows = (await Promise.all(groups.map(records)))
@@ -1137,11 +1183,13 @@ async function render(keepState = false) {
       rows = (await records(sourceFor(k))).filter((x) => x.stage === "Proposed");
     } else rows = await records(k);
     if (!routeAlive(token)) return;
+    if (hasPublicContent && (!keepState || !document.querySelector("#results"))) app.innerHTML = listPage();
     mountList(k, rows);
     if (!keepState) announce(num(rows.length) + " records available");
   } catch (err) {
     if (routeAlive(token)) {
-      app.innerHTML = routeError();
+      if (hasPublicContent) showCatalogIssue();
+      else app.innerHTML = routeError();
       announce("Research data could not be loaded.");
       console.warn("RegFund could not open the selected data.", err);
     }
@@ -1208,8 +1256,10 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (el.hasAttribute("data-more")) {
+    if (el.matches("a") && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+    event.preventDefault();
     const previous = maxShown;
-    maxShown += 40;
+    maxShown += pageSize;
     renderRows();
     const results = listKey === "funds" ? "#fund-ranked .result" : ".result";
     document.querySelectorAll(results)[previous]?.focus({ preventScroll: true });
@@ -1218,14 +1268,14 @@ document.addEventListener("click", (event) => {
   if (el.hasAttribute("data-listed")) {
     sectionFilters.listed = sectionFilters.listed ? "" : "yes";
     sectionFilters.vehicle = "";
-    maxShown = 40;
+    maxShown = pageSize;
     mountList(listKey, listedRows);
     document.querySelector("[data-listed]")?.focus({ preventScroll: true });
     return;
   }
   if (el.hasAttribute("data-year")) {
     sectionFilters.year = el.dataset.year === sectionFilters.year ? "" : el.dataset.year;
-    maxShown = 40;
+    maxShown = pageSize;
     renderRows();
     document.querySelector('[data-year="' + el.dataset.year + '"]')?.focus({ preventScroll: true });
     return;
@@ -1277,7 +1327,7 @@ document.addEventListener("click", (event) => {
     else refreshCatalog(true);
     return;
   }
-  if (el.dataset.passage) {
+  if (el.dataset.passage && !pathRoutes) {
     event.preventDefault();
     moveToAnchor(el.dataset.passage);
   }
@@ -1285,7 +1335,7 @@ document.addEventListener("click", (event) => {
 document.addEventListener("input", (event) => {
   if (event.target.id === "within") {
     sectionFilters.q = event.target.value;
-    maxShown = 40;
+    maxShown = pageSize;
     updateScopedResults();
   }
 });
@@ -1293,7 +1343,7 @@ document.addEventListener("change", (event) => {
   const el = event.target;
   if (el.dataset.filter) {
     sectionFilters[el.dataset.filter] = el.value;
-    maxShown = 40;
+    maxShown = pageSize;
     renderRows();
   }
 });
@@ -1303,10 +1353,15 @@ document.addEventListener("submit", (event) => {
   const q = new FormData(event.target).get("q")?.trim();
   if (!q) return;
   const dest = href("search", { q });
-  if (location.hash === dest) render();
-  else location.hash = dest;
+  if (location.href === new URL(dest, location.href).href) render();
+  else location.assign(dest);
 });
 document.addEventListener("keydown", (event) => {
+  if (event.key === " " && event.target.matches("a[data-more]")) {
+    event.preventDefault();
+    event.target.click();
+    return;
+  }
   if (event.key === "Escape") {
     const a = document.activeElement;
     const menu = a?.closest("#mobile-nav")
@@ -1319,6 +1374,11 @@ document.addEventListener("keydown", (event) => {
   }
 });
 window.addEventListener("hashchange", () => {
+  if (openLegacyRoute()) return;
+  if (pathRoutes && currentRoute().key === "read") {
+    moveToAnchor(currentRoute().params.anchor);
+    return;
+  }
   render();
   window.scrollTo(0, 0);
   app.focus({ preventScroll: true });
@@ -1342,13 +1402,25 @@ window.addEventListener("storage", (event) => {
     if (k === "saved" || k === "read") render(true);
   } catch {}
 });
+function showCatalogIssue() {
+  let notice = document.querySelector("#catalog-error");
+  if (!notice && app.hasAttribute("data-ssr")) {
+    notice = document.createElement("div");
+    notice.id = "catalog-error";
+    notice.className = "wrap";
+    notice.innerHTML = '<p>Interactive features are temporarily unavailable.</p><button class="action-btn" data-retry>Try again</button>';
+    app.append(notice);
+  }
+  if (notice) notice.hidden = false;
+  else app.innerHTML = routeError();
+}
 async function refreshCatalog(force = false) {
   if (refreshJob) return refreshJob;
   if (!force && Date.now() - lastChecked < 60000) return;
   lastChecked = Date.now();
   refreshJob = (async () => {
     try {
-      const response = await fetch("./data/catalog.json", { cache: "no-cache" });
+      const response = await fetch(new URL("data/catalog.json", appBase), { cache: "no-cache" });
       if (!response.ok) throw Error("Edition unavailable");
       const next = await response.json();
       if (next.schema !== 1 || !next.revision || !next.sections || !Array.isArray(next.navigation))
@@ -1361,11 +1433,8 @@ async function refreshCatalog(force = false) {
       await render(hadEdition);
       if (hadEdition) announce("Research content updated.");
     } catch (err) {
-      if (!catalog) {
-        const notice = document.querySelector("#catalog-error");
-        if (notice) notice.hidden = false;
-        else app.innerHTML = routeError();
-      } else console.warn("Using the last loaded RegFund edition.", err);
+      if (!catalog) showCatalogIssue();
+      else console.warn("Using the last loaded RegFund edition.", err);
     } finally {
       refreshJob = null;
     }
@@ -1379,4 +1448,4 @@ window.addEventListener("focus", () => refreshCatalog());
 setInterval(() => {
   if (!document.hidden) refreshCatalog();
 }, 300000);
-refreshCatalog(true);
+if (!openLegacyRoute()) refreshCatalog(true);

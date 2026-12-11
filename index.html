@@ -6,10 +6,21 @@
     <meta name="theme-color" content="#173b32" />
     <meta
       name="description"
-      content="Research federal securities law, SEC rulemaking, fund transactions, and exemptive orders for registered funds and business development companies."
+      content="Research U.S. registered fund and BDC law. Browse the Investment Company Act, SEC rules and filings, rulemaking, fund transactions, and exemptive orders."
     />
     <title>RegFund | U.S. registered fund law and SEC filings</title>
     <link rel="canonical" href="https://regfund.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RegFund" />
+    <meta property="og:title" content="RegFund | U.S. registered fund law and SEC filings" />
+    <meta property="og:description" content="Research U.S. registered fund and BDC law. Browse the Investment Company Act, SEC rules and filings, rulemaking, fund transactions, and exemptive orders." />
+    <meta property="og:url" content="https://regfund.org/" />
+    <meta property="og:image" content="https://regfund.org/assets/regfund-mark.png" />
+    <meta property="og:image:alt" content="RegFund open book logo" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" id="website-schema">
+      {"@context":"https://schema.org","@type":"WebSite","name":"RegFund","url":"https://regfund.org/","inLanguage":"en-US","description":"Research U.S. registered fund and BDC law. Browse the Investment Company Act, SEC rules and filings, rulemaking, fund transactions, and exemptive orders."}
+    </script>
     <link rel="icon" href="./assets/regfund-mark.png" />
     <link
       rel="preload"
@@ -19,13 +30,13 @@
       crossorigin
     />
     <link rel="stylesheet" href="./styles.css?v=0f0a94627e7f" />
-    <script type="module" src="./website.js?v=2c84a7a7903d"></script>
+    <script type="module" src="./website.js?v=4dd65b1bc11f"></script>
   </head>
   <body class="is-home">
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
       <div class="mast-inner">
-        <a class="brand" href="#home" aria-label="RegFund home"
+        <a class="brand" href="./" aria-label="RegFund home"
           ><img src="./assets/regfund-mark.png" width="40" height="40" alt="" /><span
             >RegFund</span
           ></a
@@ -33,6 +44,7 @@
         <details class="home-help">
           <summary><span aria-hidden="true">?</span> Using RegFund</summary>
           <div>
+            <p>RegFund is an independent legal research library for U.S. registered investment company and business development company counsel.</p>
             <p>
               Search by citation, fund name, or topic. Open a statute or rule and follow its
               underlined passages to related releases and guidance.
@@ -72,6 +84,10 @@
             registered investment companies and business development companies. It connects federal
             statutes and rules to SEC guidance, rulemaking, exemptive orders and fund filings.
           </p>
+          <nav class="library-shortcuts" aria-label="Research library">
+            <a href="https://regfund.org/authorities/">Core Authorities</a>
+            <a href="https://regfund.org/regulations/">Rules and Regulations</a>
+          </nav>
           <nav class="library-shortcuts" aria-labelledby="sources-title">
             <h2 id="sources-title">Primary sources</h2>
             <a href="https://www.govinfo.gov/app/details/COMPS-1879">Investment Company Act of 1940</a>
@@ -84,12 +100,26 @@
           </div>
           <noscript><p>RegFund’s library search requires JavaScript.</p></noscript>
         </div>
+        <nav class="home-shelves" aria-labelledby="browse-title">
+          <h2 id="browse-title">Browse sections</h2>
+          <div class="shelf-row">
+            <a class="shelf-link" href="https://regfund.org/library/"><span class="shelf-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4z M10 4h4v16h-4z M16 5l3-1 4 15-3 1z"></path></svg></span><span>Library</span></a>
+            <a class="shelf-link" href="https://regfund.org/rulemaking/"><span class="shelf-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6z M5 11v7 M10 11v7 M14 11v7 M19 11v7 M3 20h18"></path></svg></span><span>Rulemaking</span></a>
+            <a class="shelf-link" href="https://regfund.org/history/"><span class="shelf-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4z M7 3v5 M17 3v5 M4 11h16 M8 15h2 M13 15h2"></path></svg></span><span>History</span></a>
+            <a class="shelf-link" href="https://regfund.org/news/"><span class="shelf-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h14v14H5a2 2 0 0 1-2-2z M17 9h4v9a2 2 0 0 1-2 2h-2 M6 9h8 M6 12h3v3H6z M11.5 12H14 M11.5 15H14 M6 17.5h8"></path></svg></span><span>News</span></a>
+            <a class="shelf-link" href="https://regfund.org/filings/"><span class="shelf-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h10l4 4v4 M14 3v5h4 M4 3v17h7 M10 13a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M17 16l4 5"></path></svg></span><span>SEC Filings</span></a>
+            <a class="shelf-link" href="https://regfund.org/funds/"><span class="shelf-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v17h18 M7 16v-5 M12 16V7 M17 16v-7"></path></svg></span><span>Top Funds</span></a>
+            <a class="shelf-link" href="https://regfund.org/transactions/"><span class="shelf-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l5 5v4l5 5h6 M4 19l5-5 M14 5h6v6 M20 5l-8 8 M16 15l4 3-4 3"></path></svg></span><span>Recent Transactions</span></a>
+            <a class="shelf-link" href="https://regfund.org/orders/"><span class="shelf-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.5 2 3.3.1 1 3.1 2 2.6-1.4 3 .2 3.2-3 1.4-2.1 2.6-3.3-.7-3.2.7-2.2-2.6-3-1.4.3-3.2-1.4-3 2-2.6 1-3.1 3.3-.1z M8.2 11.9l2.5 2.7 5.2-5.5"></path></svg></span><span>Recent Exemptive Orders</span></a>
+            <a class="shelf-link" href="https://regfund.org/saved/"><span class="shelf-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"></path></svg></span><span>Saved</span></a>
+          </div>
+        </nav>
       </section>
     </main>
     <div class="sr-only" id="announce" role="status" aria-live="polite"></div>
     <footer>
       <div class="footer-inner">
-        <a class="brand footer-brand" href="#home"
+        <a class="brand footer-brand" href="./"
           ><img src="./assets/regfund-mark.png" width="29" height="29" alt="" />RegFund</a
         >
         <nav aria-label="Footer">
