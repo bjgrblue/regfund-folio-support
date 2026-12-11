@@ -517,6 +517,21 @@ main:focus {
   --shelf-color: #986131;
   --shelf-paper: #f5e7d5;
 }
+
+.shelf-link:is([href="#forms"], [href$="/forms/"]) {
+  --shelf-color: #77532d;
+  --shelf-paper: #efe7d6;
+}
+.form-preview {
+  display: block;
+  width: 100%;
+  height: 74vh;
+  height: 74svh;
+  min-height: 20rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin-block: 18px;
+}
 .shelf-link[href="#orders"] {
   --shelf-color: #795d84;
   --shelf-paper: #ece4ee;
@@ -1435,6 +1450,7 @@ footer nav {
   .crumbs,
   .detail-actions,
   .reader-neighbors,
+  .form-preview,
   .reader-subsections,
   .skip,
   .search,

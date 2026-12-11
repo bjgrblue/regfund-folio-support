@@ -49,6 +49,7 @@ const descriptions = {
   proposals:
     "Trace distinct SEC proposals by vehicle, then open the release and its related documents.",
   news: "Follow developments affecting registered funds and business development companies.",
+  forms: "Read official SEC forms and instructions for mutual funds, closed-end funds and business development companies.",
   filings:
     "Open the SEC’s filing search for a mutual fund, closed-end fund, or business development company.",
   funds:
@@ -71,6 +72,7 @@ const icons = {
   news: "M3 6h14v14H5a2 2 0 0 1-2-2z M17 9h4v9a2 2 0 0 1-2 2h-2 M6 9h8 M6 12h3v3H6z M11.5 12H14 M11.5 15H14 M6 17.5h8",
   rulemaking: "M2 9l10-6 10 6z M5 11v7 M10 11v7 M14 11v7 M19 11v7 M3 20h18",
   history: "M4 6h16v15H4z M7 3v5 M17 3v5 M4 11h16 M8 15h2 M13 15h2",
+  forms: "M5 3h9l5 5v13H5z M14 3v6h5 M8 12h2m2 0h4 M8 16h2m2 0h4",
   filings: "M4 3h10l4 4v4 M14 3v5h4 M4 3v17h7 M10 13a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M17 16l4 5",
   funds: "M3 3v17h18 M7 16v-5 M12 16V7 M17 16v-7",
   star: "m12 3 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.36l-5.63 2.97 1.08-6.28L2.9 9.6l6.3-.9z",
@@ -551,7 +553,7 @@ function resultRow(r) {
     external
       ? 'href="' + e(external) + '" target="_blank" rel="noopener noreferrer"'
       : 'href="' + e(recordHref(r)) + '"';
-  const tags = r.category
+  const tags = r.section === "forms" ? (r.vehicles || []).join(" · ") : r.category
     ? [r.category, r.vehicle, "#" + r.vehicleRank + " in vehicle"].filter(Boolean).join(" · ")
     : "";
   const summary = r.summary && r.summary !== r.title ? r.summary : "";
@@ -1006,7 +1008,24 @@ function uniqLinks(items) {
     return true;
   });
 }
+function formPDFPath(r) {
+  if (r.section !== "forms" || !/^form-[a-z0-9-]+$/.test(r.id)) return "";
+  return (pathRoutes ? "" : "https://regfund.org") + "/form-pdf/" + r.id + ".pdf";
+}
+function recordActions(r) {
+  const pdf = formPDFPath(r);
+  const caption = r.section === "forms" ? "Open PDF at the SEC"
+    : r.section === "funds" ? "View filings on EDGAR"
+    : r.section === "filings" ? "Open SEC search" : "Open original";
+  return '<div class="detail-actions">' +
+    (pdf ? '<a class="action-btn solid" href="' + pdf + '">View full PDF</a>' : "") +
+    sourceLink(r.url, caption, pdf ? "action-btn" : "action-btn solid") +
+    bookmarkButton(r.id) + '<button class="action-btn" data-export-record>' + icon("download", "small") +
+    'Export text</button></div>';
+}
+
 function detailView(r, d, rows) {
+  const pdf = formPDFPath(r);
   const neighbors = readerNavigation(r, getReaderNeighbors(rows, r), recordHref, e);
   const moreLinks = uniqLinks([...(r.links || []), ...(d.links || [])]);
   const lbls = [...(r.labels || []), ...(d.labels || [])];
@@ -1034,20 +1053,7 @@ function detailView(r, d, rows) {
       ? '<p class="formal">' + e(r.formalTitle) + "</p>"
       : "") +
     (summary ? '<p class="page-lead">' + e(summary) + "</p>" : "") +
-    '<div class="detail-actions">' +
-    sourceLink(
-      r.url,
-      r.section === "funds"
-        ? "View filings on EDGAR"
-        : r.section === "filings"
-          ? "Open SEC search"
-          : "Open original",
-      "action-btn solid",
-    ) +
-    bookmarkButton(r.id) +
-    '<button class="action-btn" data-export-record>' +
-    icon("download", "small") +
-    "Export text</button></div>" +
+    recordActions(r) +
     neighbors +
     (combined.length
       ? '<dl class="detail-labels">' +
@@ -1056,6 +1062,8 @@ function detailView(r, d, rows) {
           .join("") +
         "</dl>"
       : "") +
+    (pdf ? '<iframe class="form-preview" title="' + e("Official SEC PDF — " + r.title) +
+      '" src="' + pdf + '" referrerpolicy="no-referrer"></iframe>' : "") +
     (body ? '<div class="detail-body">' + body + "</div>" + neighbors : "") +
     (moreLinks.length
       ? '<section class="sources-area"><h2>Documents and sources</h2><ul class="source-links">' +
@@ -1150,7 +1158,11 @@ async function render(keepState = false) {
       const d = rec.detail ? (await readJson(rec.detail))[rec.id] || {} : {};
       if (!routeAlive(token)) return;
       activeRecord = rec;
-      app.innerHTML = detailView(rec, d, rows);
+      // Add Save/Export around the SSR viewer without reloading the PDF a second time.
+      const actions = app.querySelector("[data-form-actions]");
+      if (rec.section === "forms" && hasPublicContent && actions && !keepState)
+        actions.outerHTML = recordActions(rec);
+      else app.innerHTML = detailView(rec, d, rows);
       if (!pathRoutes) document.title = rec.title + " | RegFund";
       moveToAnchor(currentRoute().params.anchor);
       return;

@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 import zlib
 
 
-SECTIONS = ("authorities", "regulations", "sources", "rulemaking", "news", "history", "funds", "orders", "transactions", "filings")
+SECTIONS = ("authorities", "regulations", "sources", "rulemaking", "news", "history", "funds", "orders", "transactions", "filings", "forms")
 VEHICLES = {"broad": "All funds", "closed": "Registered closed-end funds", "bdc": "BDCs", "open": "Open-end funds",
             "etf": "ETFs", "interval": "Interval funds", "tender": "Tender offer funds", "mutual": "Open-end mutual funds"}
 READER_TAGS = frozenset("div span b i strong em td tr a sup th details summary br small table sub p thead tbody tfoot ol ul li".split())
@@ -330,6 +330,15 @@ class Catalog:
             self.record("filings", "filings:" + digest(source.encode()), item["title"], "EDGAR", source,
                         item["detail"], source="SEC", links=[link("Open SEC search",source)])
 
+    def forms(self, forms):
+        for form in forms:
+            idx, _ = self.record(
+                "forms", form["id"], "Form " + form["number"], "SEC form", form["url"], form["summary"],
+                formalTitle=form["title"], formNumber=form["number"], formUpdated=form["updated"],
+                vehicles=form["vehicles"], source="SEC", links=[link("SEC Forms Index", form["sourceURL"])],
+            )
+            self.add_body(idx, tokens(" ".join([form["number"], form["title"], form["summary"], *form["vehicles"]])))
+
     def export(self):
         self.library()
         self.sources()
@@ -339,6 +348,8 @@ class Catalog:
         self.funds()
         self.orders_transactions()
         self.filing_searches()
+        navigation = self.read("navigation")
+        self.forms(navigation["forms"])
         for section,pending in self.readers.items():
             if pending:
                 self.flush(section)
@@ -356,7 +367,7 @@ class Catalog:
         dates.extend(r["date"] for group in ("news","rulemaking","orders","transactions") for r in self.sections[group] if r["date"])
         manifest = {"schema":1,"updated":max(dates),"counts":counts, "sections":sections,
                     "search":{"index":index_path,"terms":self.write("search/terms",bucket_urls)},
-                    "navigation":self.read("navigation")["sections"],"excerpts":self.read("excerpts"), "highlights":{k:self.sections[k][:4] for k in ("news","rulemaking","orders","transactions")},
+                    "navigation":navigation["sections"],"excerpts":self.read("excerpts"), "highlights":{k:self.sections[k][:4] for k in ("news","rulemaking","orders","transactions")},
                     **self.metadata}
         manifest["revision"] = digest(encoded(manifest))
         self.write("catalog",manifest,manifest=True)

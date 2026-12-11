@@ -25,8 +25,8 @@
       "sha256": "6cca492c84f496ad5452c2f3817a1490368af4e36c27acc61b59b3d3d6660819"
     },
     "navigation.json": {
-      "bytes": 907,
-      "sha256": "559e8276cf3ad011a8ffb16e1198f523acb02e4771fe2daa75bd610264845104"
+      "bytes": 16042,
+      "sha256": "396101a31e25f03fea60fec2babfaa03954a2ac5131ee1a860442c792d5d68e1"
     },
     "news.json": {
       "bytes": 42219,
@@ -61,6 +61,6 @@
       "sha256": "1a06f86b670110ddbca0b55d0574746b98a9059089ddfcb761dba04e9f87e5c4"
     }
   },
-  "revision": "bac9463143e0953030e5496c8f6f1f6fbee57d6b087e9ae3562d8a9b7d173c62",
+  "revision": "c0213d203806583b54f279c6a7b26db235b903b9f1843eaf752f2ce39af56788",
   "schema": 1
 }

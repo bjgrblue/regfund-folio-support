@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 import publish_edition
+import refresh_forms
 
 PUBLISHER = Path(__file__).resolve().parent
 ROOT = PUBLISHER.parent
@@ -70,6 +71,10 @@ def inventory(source, target):
         dest = target / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / name, dest)
+    saved_forms = source / "forms.json"
+    if saved_forms.exists():
+        refresh_forms.check_catalog(read(saved_forms))
+        shutil.copyfile(saved_forms, target / saved_forms.name)
     documents = source / "Rulemaking"
     for path in documents.iterdir():
         if ARCHIVED_DOCUMENT.fullmatch(path.name):
@@ -139,6 +144,13 @@ def validate_site(site):
         path = regular(data / "native/objects" / ref["sha256"])
         if path.stat().st_size != ref["bytes"] or publish_edition.checksum(path) != ref["sha256"]:
             raise ValueError(f"Native resource checksum mismatch: {path}")
+    navigation = read(data / "native/objects" / native["files"]["navigation.json"]["sha256"])
+    forms = navigation["forms"]
+    refresh_forms.check_catalog(forms)
+    browser_forms = read(shard(catalog["sections"]["forms"]["path"]))
+    if [(r["id"], r["url"], r["vehicles"], r["summary"], r["formalTitle"], r["formUpdated"]) for r in browser_forms] != [
+            (r["id"], r["url"], r["vehicles"], r["summary"], r["title"], r["updated"]) for r in forms]:
+        raise ValueError("Web and native SEC forms differ")
     receipt = {name: publish_edition.checksum(data / name) for name in ("catalog.json", "native/manifest.json")}
     (data / "publication.json").write_text(json.dumps(receipt, sort_keys=True) + "\n")
     print(f"Validated {len(rows):,} records, {len(validated)} reader/search shards, {len(native['files'])} native resources.")
@@ -170,6 +182,7 @@ def run(args):
             cmd.append("--offline")
         subprocess.run(cmd, env=env, check=True)
         subprocess.run([sys.executable, str(PUBLISHER / "merge_archive.py"), str(merged), str(live)], check=True)
+        refresh_forms.refresh(merged, live, args.offline)
         data = public / "data"
         subprocess.run([sys.executable, str(PUBLISHER / "export_catalog.py"), "--resources", str(merged),
                         "--output", str(data)], check=True)
