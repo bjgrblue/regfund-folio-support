@@ -360,7 +360,7 @@ function home() {
       link(
         id,
         `<span class="shelf-icon">${icon(id)}</span><span>${e(caption)}</span>`,
-        "shelf-link",
+        "shelf-link shelf-" + id,
       ),
     )
     .join("");
@@ -947,6 +947,7 @@ function safeArticle(html) {
   clean(parsed.body);
   return parsed.body.innerHTML;
 }
+const isEdition = field => String(field.label).trim().toLowerCase() === "edition";
 function exportText(r) {
   const body = document.querySelector(".detail-body")?.cloneNode(true);
   body?.querySelectorAll(".reader-subsections").forEach(controls => controls.remove());
@@ -958,9 +959,10 @@ function exportText(r) {
     r.date,
     r.summary,
     detail,
-    ...(r.labels || []).map((x) => x.label + " — " + x.value),
+    ...(r.labels || []).filter(x => !isEdition(x)).map(x => x.label + " — " + x.value),
     ...(r.links || []).map((x) => x.title + " " + x.url),
     r.url,
+    ...(r.labels || []).filter(isEdition).map(x => "Edition — " + x.value),
   ]
     .filter((v, i, a) => v && a.indexOf(v) === i)
     .join("\n\n");
@@ -1030,11 +1032,17 @@ function detailView(r, d, rows) {
   const moreLinks = uniqLinks([...(r.links || []), ...(d.links || [])]);
   const lbls = [...(r.labels || []), ...(d.labels || [])];
   const seen = new Set();
-  const combined = lbls.filter(
-    (x) =>
-      x.value && x.label && !(r.section === "funds" && x.label === "Report date") &&
-      !seen.has(x.label + "|" + x.value) && seen.add(x.label + "|" + x.value),
-  );
+  const metadata = [], edition = [];
+  for (const field of lbls) {
+    if (!field.label || !field.value || (r.section === "funds" && field.label === "Report date")) continue;
+    const isEditionField = isEdition(field);
+    const key = (isEditionField ? "Edition" : field.label) + "\0" + field.value;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    (isEditionField ? edition : metadata).push(isEditionField ? { label: "Edition", value: field.value } : field);
+  }
+  const labelList = (fields, cls = "") => fields.length ? '<dl class="detail-labels' + cls + '">' +
+    fields.map(x => "<div><dt>" + e(x.label) + "</dt><dd>" + e(x.value) + "</dd></div>").join("") + "</dl>" : "";
   const summary = r.summary !== r.title ? r.summary : "";
   const body = d.html ? readerSubsections(safeArticle(d.html), r, recordHref, e) : d.text ? "<pre>" + e(d.text) + "</pre>" : "";
   return (
@@ -1055,13 +1063,7 @@ function detailView(r, d, rows) {
     (summary ? '<p class="page-lead">' + e(summary) + "</p>" : "") +
     recordActions(r) +
     neighbors +
-    (combined.length
-      ? '<dl class="detail-labels">' +
-        combined
-          .map((x) => "<div><dt>" + e(x.label) + "</dt><dd>" + e(x.value) + "</dd></div>")
-          .join("") +
-        "</dl>"
-      : "") +
+    labelList(metadata) +
     (pdf ? '<iframe class="form-preview" title="' + e("Official SEC PDF — " + r.title) +
       '" src="' + pdf + '" referrerpolicy="no-referrer"></iframe>' : "") +
     (body ? '<div class="detail-body">' + body + "</div>" + neighbors : "") +
@@ -1070,6 +1072,7 @@ function detailView(r, d, rows) {
         moreLinks.map((x) => "<li>" + sourceLink(x.url, x.title || x.url) + "</li>").join("") +
         "</ul></section>"
       : "") +
+    labelList(edition, " reader-edition") +
     "</article></div>"
   );
 }
@@ -1157,7 +1160,7 @@ async function render(keepState = false) {
       }
       const d = rec.detail ? (await readJson(rec.detail))[rec.id] || {} : {};
       if (!routeAlive(token)) return;
-      activeRecord = rec;
+      activeRecord = { ...rec, labels: [...(rec.labels || []), ...(d.labels || [])] };
       // Add Save/Export around the SSR viewer without reloading the PDF a second time.
       const actions = app.querySelector("[data-form-actions]");
       if (rec.section === "forms" && hasPublicContent && actions && !keepState)

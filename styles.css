@@ -493,34 +493,34 @@ main:focus {
   width: 24px;
   height: 24px;
 }
-.shelf-link[href="#rulemaking"] {
-  --shelf-color: #56578d;
-  --shelf-paper: #e7e7f3;
+/* Shared section colors for the static shelf and interactive reader. */
+.shelf-rulemaking, .shelf-forms {
+  --shelf-color: #5146ad;
+  --shelf-paper: #e8e6f7;
 }
-.shelf-link[href="#history"] {
-  --shelf-color: #80583b;
-  --shelf-paper: #efe5d8;
+.shelf-history {
+  --shelf-color: #765635;
+  --shelf-paper: #eee5d8;
 }
-.shelf-link[href="#news"] {
-  --shelf-color: #a14d48;
-  --shelf-paper: #f4e4df;
+.shelf-news {
+  --shelf-color: #b52f3a;
+  --shelf-paper: #f8e3e2;
 }
-.shelf-link[href="#filings"] {
-  --shelf-color: #366e70;
-  --shelf-paper: #ddece9;
+.shelf-filings {
+  --shelf-color: #096b72;
+  --shelf-paper: #daeeee;
 }
-.shelf-link[href="#funds"] {
-  --shelf-color: #466d94;
-  --shelf-paper: #e0eaf3;
+.shelf-funds {
+  --shelf-color: #175d9e;
+  --shelf-paper: #dfebf8;
 }
-.shelf-link[href="#transactions"] {
-  --shelf-color: #986131;
-  --shelf-paper: #f5e7d5;
+.shelf-transactions {
+  --shelf-color: #9e4f13;
+  --shelf-paper: #f9e6d4;
 }
-
-.shelf-link:is([href="#forms"], [href$="/forms/"]) {
-  --shelf-color: #77532d;
-  --shelf-paper: #efe7d6;
+.shelf-orders {
+  --shelf-color: #803b97;
+  --shelf-paper: #eee3f4;
 }
 .form-preview {
   display: block;
@@ -531,10 +531,6 @@ main:focus {
   border: 1px solid var(--line);
   border-radius: 5px;
   margin-block: 18px;
-}
-.shelf-link[href="#orders"] {
-  --shelf-color: #795d84;
-  --shelf-paper: #ece4ee;
 }
 @media (max-width: 780px) {
   .home-screen {
