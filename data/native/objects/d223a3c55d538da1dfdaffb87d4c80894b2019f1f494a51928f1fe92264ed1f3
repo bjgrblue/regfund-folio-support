@@ -1,0 +1,4 @@
+[
+  {"title":"Mutual Funds Search","detail":"Find filings by fund name, series, class, ticker or CIK.","url":"https://www.sec.gov/search-filings/mutual-funds-search"},
+  {"title":"CEF and BDC Search","detail":"Search EDGAR by fund name, ticker or CIK.","url":"https://www.sec.gov/search-filings"}
+]
