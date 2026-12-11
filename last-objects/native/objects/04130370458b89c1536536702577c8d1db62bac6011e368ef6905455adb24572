@@ -11,11 +11,6 @@
       "symbol": "building.columns"
     },
     {
-      "id": "history",
-      "title": "History",
-      "symbol": "calendar"
-    },
-    {
       "id": "news",
       "title": "News",
       "symbol": "newspaper"
@@ -44,6 +39,11 @@
       "id": "forms",
       "title": "Forms",
       "symbol": "doc.on.doc"
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "symbol": "calendar"
     },
     {
       "id": "saved",
