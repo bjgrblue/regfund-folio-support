@@ -180,7 +180,7 @@ function meta(r) {
     '"></i>' +
     e(sectionLabel(r.section)) +
     "</span>" +
-    (r.date
+    (r.section !== "funds" && r.date
       ? ' <span aria-hidden="true">·</span> <time datetime="' +
         e(r.date) +
         '">' +
@@ -843,7 +843,8 @@ function detailView(r, d) {
   const seen = new Set();
   const combined = lbls.filter(
     (x) =>
-      x.value && x.label && !seen.has(x.label + "|" + x.value) && seen.add(x.label + "|" + x.value),
+      x.value && x.label && !(r.section === "funds" && x.label === "Report date") &&
+      !seen.has(x.label + "|" + x.value) && seen.add(x.label + "|" + x.value),
   );
   const summary = r.summary !== r.title ? r.summary : "";
   const body = d.html ? safeArticle(d.html) : d.text ? "<pre>" + e(d.text) + "</pre>" : "";
