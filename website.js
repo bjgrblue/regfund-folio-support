@@ -145,7 +145,6 @@ let catalog = null,
   sectionFilters = {},
   maxShown = 40,
   activeRecord = null,
-  feedFilter = "all",
   lastChecked = 0,
   refreshJob = null,
   readCache = new Map(),
@@ -188,7 +187,7 @@ function renderMenus() {
     active = route.key === "read" ? route.params.s : route.key;
   const rest = menuEntries.filter((x) => !["library", "rulemaking", "news"].includes(x.id));
   const primary = [
-    ["home", "Research desk"],
+    ["home", "Home"],
     ["library", title("library")],
     ["news", title("news")],
     ["rulemaking", title("rulemaking")],
@@ -217,7 +216,7 @@ function renderMenus() {
     "</div></div>";
   document.querySelector("#mobile-nav").innerHTML =
     '<div class="mobile-grid">' +
-    [["home", "Research desk"], ...menuEntries.map((x) => [x.id, x.title])]
+    [["home", "Home"], ...menuEntries.map((x) => [x.id, x.title])]
       .map(([k, t]) => navLink(k, t, "", true))
       .join("") +
     "</div>";
@@ -237,15 +236,15 @@ function closeMenus() {
 function announce(t) {
   status.textContent = t;
 }
-function searchForm(value = "", hero = false) {
+function searchForm(value = "", onHome = false) {
   return (
     '<form class="search" id="search-form" role="search">' +
     icon("search") +
     '<label class="sr-only" for="global-query">Search RegFund</label><input id="global-query" type="search" name="q" placeholder="' +
-    (hero ? "Citation, fund, or topic" : "Search the research library") +
+    (onHome ? "Search all of RegFund" : "Search the research library") +
     '" value="' +
     e(value) +
-    '" autocomplete="off" required><button type="submit">Search</button></form>'
+    '" autocomplete="off" enterkeyhint="search" required><button type="submit">Search</button></form>'
   );
 }
 const cardInfo = [
@@ -280,7 +279,6 @@ function libraryCards() {
     "</div>"
   );
 }
-const more = (k, text) => link(k, e(text) + " " + icon("arrow", "small"), "small-link");
 function nyDate() {
   const bits = Object.fromEntries(
     new Intl.DateTimeFormat("en-US", {
@@ -297,89 +295,34 @@ function nyDate() {
 function activeRows(rows, day = nyDate()) {
   return rows.filter((x) => !x.expires || day < x.expires);
 }
-function flatHighlights() {
-  return activeRows(Object.values(catalog.highlights || {}).flat()).sort(
-    (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
-  );
-}
-function homeFeed() {
-  const rows = flatHighlights().filter((x) => feedFilter === "all" || x.section === feedFilter);
-  return (
-    '<div class="feed-tabs" aria-label="Filter recent activity">' +
-    [
-      ["all", "All"],
-      ["news", title("news")],
-      ["rulemaking", title("rulemaking")],
-      ["orders", "Orders"],
-      ["transactions", "Transactions"],
-    ]
-      .map(
-        ([k, t]) =>
-          '<button class="pill" data-feed="' +
-          k +
-          '" aria-pressed="' +
-          (k === feedFilter) +
-          '">' +
-          e(t) +
-          "</button>",
-      )
-      .join("") +
-    '</div><div class="feed-list">' +
-    rows
-      .slice(0, 4)
-      .map(
-        (r) =>
-          '<a class="feed-item" href="' +
-          e(recordHref(r)) +
-          '"><div class="metadata">' +
-          meta(r) +
-          "</div><h3>" +
-          e(r.title) +
-          "</h3>" +
-          (r.formalTitle && r.formalTitle !== r.title
-            ? '<p class="formal">' + e(r.formalTitle) + "</p>"
-            : "") +
-          "</a>",
-      )
-      .join("") +
-    (rows.length ? "" : '<p class="empty">No items in this edition.</p>') +
-    "</div>"
-  );
-}
-function latestRelease() {
-  const items = activeRows(catalog.highlights.rulemaking || []);
-  const r = items[0];
-  if (!r) return "";
-  return `<aside class="latest-release">
-    <div class="eyebrow">${icon("rulemaking")} Latest SEC release</div>
-    <h2><a href="${e(recordHref(r))}">${e(r.title)}</a></h2>
-    <div class="release-meta">${[r.stage, r.citation].filter(Boolean).map(e).join(" · ")}</div>
-    <p class="release-date"><time datetime="${e(r.date)}">${e(humanDate(r.date))}</time></p>
-    <a class="text-link" href="${e(recordHref(r))}">Read the release ${icon("arrow", "small")}</a>
-  </aside>`;
-}
 function home() {
-  return (
-    '<div class="wrap"><section class="hero" aria-labelledby="home-title"><div class="hero-inner"><div class="eyebrow">RegFund research desk</div><h1 id="home-title">Registered fund research</h1><p class="hero-intro">Search federal securities law, SEC guidance, and filings for registered funds and business development companies.</p>' +
-    searchForm("", true) +
-    '</div></section><section class="library-home"><div class="section-head"><h2>Research library</h2>' +
-    more("library", "Browse library") +
-    "</div>" +
-    libraryCards() +
-    '</section><section class="explore"><div class="section-head"><h2>Browse sections</h2></div><div class="explore-grid">' +
-    menuEntries.map((x) => link(x.id, icon(x.id) + e(x.title) + icon("arrow", "small"))).join("") +
-    '</div></section><div class="home-lower"><section><div class="section-head feed-head"><h2>Recent activity</h2>' +
-    more("activity", "View all") +
-    '</div><div id="feed">' +
-    homeFeed() +
-    "</div></section>" +
-    latestRelease() +
-    "</div></div>"
-  );
+  const shortcuts = ["authorities", "regulations"]
+    .map((id) => link(id, e(title(id)) + icon("right", "small")))
+    .join("");
+  const sections = menuEntries
+    .map(({ id, title: caption }) =>
+      link(
+        id,
+        `<span class="shelf-icon">${icon(id)}</span><span>${e(caption)}</span>`,
+        "shelf-link",
+      ),
+    )
+    .join("");
+  return `<section class="home-screen" aria-labelledby="home-title">
+    <div class="home-search">
+      <h1 id="home-title"><img src="./assets/regfund-mark.png" width="84" height="84" alt="">RegFund</h1>
+      ${searchForm("", true)}
+      <nav class="library-shortcuts" aria-labelledby="home-library-title"><h2 id="home-library-title">Research library</h2>${shortcuts}</nav>
+    </div>
+    <nav class="home-shelves" aria-labelledby="browse-title">
+      <h2 id="browse-title">Browse sections</h2>
+      <div class="shelf-row">${sections}</div>
+    </nav>
+  </section>`;
 }
 const crumbs = (parts) =>
   '<nav class="crumbs" aria-label="Breadcrumb">' +
-  link("home", "Research desk") +
+  link("home", "Home") +
   parts
     .map(
       ([k, t]) =>
@@ -980,6 +923,8 @@ async function render(keepState = false) {
     activeRecord = null;
   }
   currentQuery = r.params.q || "";
+  document.body.classList.toggle("is-home", k === "home");
+  document.querySelector(".home-help").open = false;
   renderMenus();
   document.title = (k === "read" ? "Record" : title(k)) + " | RegFund";
   try {
@@ -1098,12 +1043,6 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (!el.closest(".nav-wrap") || el.matches("a")) closeMenus();
-  if (el.hasAttribute("data-feed")) {
-    feedFilter = el.dataset.feed;
-    document.querySelector("#feed").innerHTML = homeFeed();
-    document.querySelector('[data-feed="' + feedFilter + '"]')?.focus({ preventScroll: true });
-    return;
-  }
   if (el.hasAttribute("data-more")) {
     const previous = maxShown;
     maxShown += 40;
