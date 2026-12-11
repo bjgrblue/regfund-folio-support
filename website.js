@@ -1,6 +1,7 @@
 const app = document.querySelector("#main");
 const status = document.querySelector("#announce");
 const localKey = "regfund.web.saved.v1";
+const favoriteFundPrefix = "regfund.web.favorite.v1.";
 const color = {
   news: "#b76346",
   rulemaking: "#47759b",
@@ -67,6 +68,7 @@ const icons = {
   history: "M4 6h16v15H4z M7 3v5 M17 3v5 M4 11h16 M8 15h2 M13 15h2",
   filings: "M4 3h10l4 4v4 M14 3v5h4 M4 3v17h7 M10 13a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M17 16l4 5",
   funds: "M3 3v17h18 M7 16v-5 M12 16V7 M17 16v-7",
+  star: "m12 3 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.36l-5.63 2.97 1.08-6.28L2.9 9.6l6.3-.9z",
   transactions: "M4 4l5 5v4l5 5h6 M4 19l5-5 M14 5h6v6 M20 5l-8 8 M16 15l4 3-4 3",
   orders:
     "M12 2.8l2.5 2 3.3.1 1 3.1 2 2.6-1.4 3 .2 3.2-3 1.4-2.1 2.6-3.3-.7-3.2.7-2.2-2.6-3-1.4.3-3.2-1.4-3 2-2.6 1-3.1 3.3-.1z M8.2 11.9l2.5 2.7 5.2-5.5",
@@ -163,6 +165,14 @@ let catalog = null,
 try {
   const s = JSON.parse(localStorage.getItem(localKey) || "{}");
   if (s && typeof s === "object" && !Array.isArray(s)) localSaved = s;
+} catch {}
+const favoriteFunds = new Set();
+try {
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key?.startsWith(favoriteFundPrefix) && localStorage.getItem(key) === "1")
+      favoriteFunds.add(key.slice(favoriteFundPrefix.length));
+  }
 } catch {}
 function title(k) {
   return menuEntries.find((entry) => entry.id === k)?.title || labels[k] || k;
@@ -372,7 +382,7 @@ function intro(k) {
     (k === "funds" && catalog.fundEdition?.cutoff
       ? '<p class="formal">Directory cutoff ' +
         e(humanDate(catalog.fundEdition.cutoff)) +
-        ". Select a fund to open its EDGAR filings.</p>"
+        ". Select a fund to open its EDGAR filings. Star a fund to keep it at the top in this browser.</p>"
       : "") +
     tabNav +
     "</div>"
@@ -532,6 +542,15 @@ function resultRow(r) {
     "</a>"
   );
 }
+function fundRow(r) {
+  const selected = favoriteFunds.has(r.id);
+  const action = selected ? "Remove from favorites" : "Add to favorites";
+  return `<div class="fund-row">
+    <button type="button" class="fund-star" data-favorite-fund="${e(r.id)}"
+      aria-label="Favorite ${e(r.title)}" aria-pressed="${selected}" title="${action}">${icon("star")}</button>
+    ${resultRow(r)}
+  </div>`;
+}
 let listedRows = [],
   listKey = "";
 function filterControls(k, rows) {
@@ -681,6 +700,10 @@ function proposalTimeline(rows) {
 function renderRows() {
   if (!document.querySelector("#list-area")) return;
   const found = filterList(listedRows, listKey);
+  if (listKey === "funds" && favoriteFunds.size) {
+    // Stable sorting retains the published ranking within each group.
+    found.sort((a, b) => Number(favoriteFunds.has(b.id)) - Number(favoriteFunds.has(a.id)));
+  }
   document.querySelector("#list-area").innerHTML =
     (listKey === "history"
       ? yearChart(filterList(listedRows, listKey, true))
@@ -699,7 +722,7 @@ function renderRows() {
         "Export CSV</button>"
       : "") +
     '</div><div class="list">' +
-    found.slice(0, maxShown).map(resultRow).join("") +
+    found.slice(0, maxShown).map(listKey === "funds" ? fundRow : resultRow).join("") +
     (!found.length
       ? '<p class="empty">' +
         (listKey === "saved" && !listedRows.length
@@ -1057,6 +1080,26 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (!el.closest(".nav-wrap") || el.matches("a")) closeMenus();
+  if (el.hasAttribute("data-favorite-fund")) {
+    const id = el.dataset.favoriteFund;
+    const adding = !favoriteFunds.has(id);
+    if (adding) favoriteFunds.add(id);
+    else favoriteFunds.delete(id);
+    let message = adding ? "Fund added to favorites." : "Fund removed from favorites.";
+    try {
+      // Separate keys keep edits to different funds independent across tabs.
+      if (adding) localStorage.setItem(favoriteFundPrefix + id, "1");
+      else localStorage.removeItem(favoriteFundPrefix + id);
+    } catch {
+      message += " This change applies to this session only.";
+    }
+    renderRows();
+    const focus = document.querySelector(`[data-favorite-fund="${CSS.escape(id)}"]`)
+      || document.querySelector("[data-favorite-fund]");
+    focus?.focus({ preventScroll: event.detail !== 0 });
+    announce(message);
+    return;
+  }
   if (el.hasAttribute("data-more")) {
     const previous = maxShown;
     maxShown += 40;
@@ -1173,6 +1216,15 @@ window.addEventListener("hashchange", () => {
   app.focus({ preventScroll: true });
 });
 window.addEventListener("storage", (event) => {
+  if (event.key === null || event.key.startsWith(favoriteFundPrefix)) {
+    if (event.key === null) favoriteFunds.clear();
+    else {
+      const id = event.key.slice(favoriteFundPrefix.length);
+      if (event.newValue === "1") favoriteFunds.add(id);
+      else favoriteFunds.delete(id);
+    }
+    if (currentRoute().key === "funds" && listKey === "funds") renderRows();
+  }
   if (event.key !== localKey) return;
   try {
     const s = JSON.parse(event.newValue || "{}");
