@@ -17,7 +17,7 @@ PUBLISHER = Path(__file__).resolve().parent
 ROOT = PUBLISHER.parent
 # Keep settings, compiled tools, inventory, and future repository files out of Pages.
 STATIC = (
-    ".nojekyll", "index.html", "website.js", "catalog-search.js", "styles.css", "reader-info.css",
+    ".nojekyll", "index.html", "website.js", "catalog-search.js", "reader-navigation.js", "styles.css", "reader-info.css",
     "privacy/index.html", "support/index.html", "assets/regfund-mark.png", "assets/reading-room.jpg",
     "assets/credits.txt", "assets/fonts/DM-Sans-400.woff2", "assets/fonts/DM-Sans-600.woff2",
     "assets/fonts/Instrument-Serif-400.woff2", "assets/fonts/dmsans-OFL.txt",

@@ -1,3 +1,5 @@
+import { getReaderNeighbors, readerNavigation, readerSubsections } from "./reader-navigation.js?v=520788e2cce0";
+
 const app = document.querySelector("#main");
 const status = document.querySelector("#announce");
 const pathRoutes = document.documentElement.dataset.routes === "paths";
@@ -435,7 +437,7 @@ function libraryOverview() {
     .map(([label, date]) => `<div><dt>${e(label)}</dt><dd>${e(date)}</dd></div>`)
     .join("");
   return `<div class="library-home">${libraryCards()}</div>
-    <section class="library-guide"><h2>Following a citation</h2><p>Open a provision and select an underlined passage to read the linked adopting release or guidance. Use <a href="${href("sources")}">Linked Sources</a> to search the indexed materials. Each record includes a link to the publisher’s original.</p>
+    <section class="library-guide"><h2>Following a citation</h2><p>Open a provision and select an underlined passage to read the linked adopting release or guidance. Previous and Next open the neighboring section or rule. Select a paragraph number or subsection letter to browse its neighbors. Use <a href="${href("sources")}">Linked Sources</a> to search the indexed materials. Each record includes a link to the publisher’s original.</p>
     <h2>Sources and editions</h2><dl class="detail-labels">${edition}</dl></section>`;
 }
 function pending() {
@@ -893,14 +895,10 @@ function mountList(k, rows) {
     .forEach((o) => (o.textContent = title(o.value)));
   updateScopedResults();
 }
-async function findRecord(section, id) {
-  const rows = await records(section);
-  return rows.find((x) => x.id === id);
-}
 function safeArticle(html) {
   const parsed = new DOMParser().parseFromString(html, "text/html");
   const allowed = new Set(
-    "a abbr b blockquote br caption cite code dd div dl dt em h2 h3 h4 h5 h6 i li ol p pre section small span strong sub sup table tbody td th thead tr u ul".split(
+    "a abbr b blockquote br caption cite code dd details div dl dt em h2 h3 h4 h5 h6 i li ol p pre section small span strong sub summary sup table tbody td th thead tr u ul".split(
       " ",
     ),
   );
@@ -948,7 +946,9 @@ function safeArticle(html) {
   return parsed.body.innerHTML;
 }
 function exportText(r) {
-  const detail = document.querySelector(".detail-body")?.textContent.trim() || "";
+  const body = document.querySelector(".detail-body")?.cloneNode(true);
+  body?.querySelectorAll(".reader-subsections").forEach(controls => controls.remove());
+  const detail = body?.textContent.trim() || "";
   return [
     r.title,
     citation(r),
@@ -1006,7 +1006,8 @@ function uniqLinks(items) {
     return true;
   });
 }
-function detailView(r, d) {
+function detailView(r, d, rows) {
+  const neighbors = readerNavigation(r, getReaderNeighbors(rows, r), recordHref, e);
   const moreLinks = uniqLinks([...(r.links || []), ...(d.links || [])]);
   const lbls = [...(r.labels || []), ...(d.labels || [])];
   const seen = new Set();
@@ -1016,7 +1017,7 @@ function detailView(r, d) {
       !seen.has(x.label + "|" + x.value) && seen.add(x.label + "|" + x.value),
   );
   const summary = r.summary !== r.title ? r.summary : "";
-  const body = d.html ? safeArticle(d.html) : d.text ? "<pre>" + e(d.text) + "</pre>" : "";
+  const body = d.html ? readerSubsections(safeArticle(d.html), r, recordHref, e) : d.text ? "<pre>" + e(d.text) + "</pre>" : "";
   return (
     '<div class="wrap page"><article class="detail">' +
     crumbs([
@@ -1047,6 +1048,7 @@ function detailView(r, d) {
     '<button class="action-btn" data-export-record>' +
     icon("download", "small") +
     "Export text</button></div>" +
+    neighbors +
     (combined.length
       ? '<dl class="detail-labels">' +
         combined
@@ -1054,7 +1056,7 @@ function detailView(r, d) {
           .join("") +
         "</dl>"
       : "") +
-    (body ? '<div class="detail-body">' + body + "</div>" : "") +
+    (body ? '<div class="detail-body">' + body + "</div>" + neighbors : "") +
     (moreLinks.length
       ? '<section class="sources-area"><h2>Documents and sources</h2><ul class="source-links">' +
         moreLinks.map((x) => "<li>" + sourceLink(x.url, x.title || x.url) + "</li>").join("") +
@@ -1064,7 +1066,13 @@ function detailView(r, d) {
   );
 }
 function moveToAnchor(id) {
-  if (id) document.getElementById("passage-" + id)?.scrollIntoView({ block: "start" });
+  if (!id) return;
+  const target = document.getElementById("passage-" + id);
+  if (!target) return;
+  // Edition and widget links may land on the source block containing a numbered label.
+  const marker = target.matches(".reader-passage") ? target : target.querySelector(".reader-passage");
+  target.scrollIntoView({ block: "start" });
+  marker?.focus({ preventScroll: true });
 }
 function routeAlive(token) {
   return token === pageToken;
@@ -1127,7 +1135,8 @@ async function render(keepState = false) {
     }
     if (k === "read") {
       if (!keepState && !hasPublicContent) app.innerHTML = '<div class="wrap page">' + pending() + "</div>";
-      const rec = await findRecord(r.params.s, r.params.id);
+      const rows = await records(r.params.s);
+      const rec = rows.find(row => row.id === r.params.id);
       if (!routeAlive(token)) return;
       if (!rec) {
         app.innerHTML =
@@ -1141,9 +1150,9 @@ async function render(keepState = false) {
       const d = rec.detail ? (await readJson(rec.detail))[rec.id] || {} : {};
       if (!routeAlive(token)) return;
       activeRecord = rec;
-      app.innerHTML = detailView(rec, d);
+      app.innerHTML = detailView(rec, d, rows);
       if (!pathRoutes) document.title = rec.title + " | RegFund";
-      moveToAnchor(r.params.anchor);
+      moveToAnchor(currentRoute().params.anchor);
       return;
     }
     const isSearch = k === "search";
@@ -1375,8 +1384,11 @@ document.addEventListener("keydown", (event) => {
 });
 window.addEventListener("hashchange", () => {
   if (openLegacyRoute()) return;
-  if (pathRoutes && currentRoute().key === "read") {
-    moveToAnchor(currentRoute().params.anchor);
+  const route = currentRoute();
+  if (route.key === "read" && (pathRoutes ||
+      (route.params.id === activeRecord?.id && route.params.s === activeRecord?.section))) {
+    if (route.params.anchor) moveToAnchor(route.params.anchor);
+    else { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
     return;
   }
   render();
