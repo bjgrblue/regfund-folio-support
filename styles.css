@@ -837,6 +837,103 @@ main:focus {
 .fund-star[aria-pressed="true"] .ico {
   fill: currentColor;
 }
+#fund-favorites {
+  margin: 12px 0 24px;
+  padding: 4px clamp(6px, 1.35vw, 18px) 7px;
+  background: #fbf9f2;
+  border: 1px solid #d9d1bb;
+  border-radius: 8px;
+}
+.fund-group-title {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 9px 3px;
+  font: 400 clamp(22px, 2vw, 28px) / 1.1 var(--serif);
+}
+.fund-group-title span {
+  font: 600 13px / 1 var(--sans);
+  color: var(--muted);
+}
+.favorites-empty {
+  padding: 0 3px 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+#fund-favorites .fund-row {
+  border-top: 1px solid #e2ddcf;
+  border-bottom: none;
+}
+.fund-row.is-favorite .result,
+.favorite-flight .flight-link {
+  min-height: 44px;
+  padding: 3px 3px 3px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.fund-row.is-favorite .result-title,
+.favorite-flight .result-title {
+  gap: 8px;
+}
+.fund-row.is-favorite .result-title h2,
+.favorite-flight .result-title h2 {
+  font: 600 15px / 1.25 var(--sans);
+}
+.fund-row.is-favorite .formal,
+.favorite-flight .formal {
+  font: 400 12px / 1.3 var(--sans);
+  color: var(--muted);
+  margin: 2px 24px 0 0;
+}
+.fund-row.is-favorite .metadata,
+.favorite-flight .metadata,
+.favorite-flight .result-summary,
+.fund-row.is-favorite .result-summary {
+  display: none;
+}
+.fund-row.is-favorite .result-title h2::before,
+.favorite-flight .result-title h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--tone);
+  border-radius: 50%;
+  vertical-align: .15em;
+  margin-right: .45em;
+}
+.favorite-flight {
+  position: fixed;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 7px;
+  border: 1px solid #c7b58f;
+  background: #fbf9f2;
+  box-shadow: 0 5px 20px #453e292b;
+  transform-origin: left center;
+}
+.favorite-travel-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: var(--paper);
+  opacity: 0;
+}
+.favorite-flight .star-filled {
+  color: #83581f;
+}
+.favorite-flight .star-filled .ico {
+  fill: currentColor;
+}
+.favorite-landing {
+  opacity: 0;
+}
 .result .metadata {
   margin-bottom: 6px;
 }

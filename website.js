@@ -545,14 +545,113 @@ function resultRow(r) {
 function fundRow(r) {
   const selected = favoriteFunds.has(r.id);
   const action = selected ? "Remove from favorites" : "Add to favorites";
-  return `<div class="fund-row">
+  return `<div class="fund-row${selected ? " is-favorite" : ""}" style="--tone:${fundAccent.get(r.category) || "#5D6467"}">
     <button type="button" class="fund-star" data-favorite-fund="${e(r.id)}"
       aria-label="Favorite ${e(r.title)}" aria-pressed="${selected}" title="${action}">${icon("star")}</button>
     ${resultRow(r)}
   </div>`;
 }
+function fundGroups(favorites, ranked) {
+  const empty = favoriteFunds.size && ranked.length < listedRows.length
+    ? "No favorites match these filters." : "Star a fund below to keep it here.";
+  return `<section id="fund-favorites" aria-labelledby="fund-favorites-label">
+    <h2 id="fund-favorites-label" class="fund-group-title">Favorites <span>${favorites.length}</span></h2>
+    ${favorites.length ? favorites.map(fundRow).join("") : '<p class="favorites-empty">' + empty + '</p>'}
+  </section>` + (ranked.length ? `<section id="fund-ranked" aria-labelledby="fund-ranked-label">
+    <h2 id="fund-ranked-label" class="fund-group-title">Ranked funds</h2>
+    ${ranked.slice(0, maxShown).map(fundRow).join("")}
+  </section>` : "");
+}
 let listedRows = [],
-  listKey = "";
+  listKey = "",
+  cancelFundFlight = null;
+
+// An inert copy of the compact row stays attached to the viewport while the
+// directory scrolls. Even a fund several pages down travels to a visible slot.
+function flyToFavorites(start, row) {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fromVisiblePage = start.bottom > 0 && start.top < innerHeight;
+  if (reduced || !fromVisiblePage || !row.animate) {
+    row.scrollIntoView({ block: "nearest", behavior: "instant" });
+    return;
+  }
+  const flight = row.cloneNode(true);
+  flight.className = "favorite-flight";
+  flight.inert = true;
+  flight.setAttribute("aria-hidden", "true");
+  // The flight is purely visual; never duplicate a real link or favorite button.
+  flight.querySelectorAll("a,button").forEach(control => {
+    const span = document.createElement("span");
+    span.className = control.className;
+    span.append(...control.childNodes);
+    control.replaceWith(span);
+  });
+  flight.querySelector(".result").className = "flight-link";
+  flight.querySelector(".fund-star").classList.add("star-filled");
+  const bounds = row.getBoundingClientRect();
+  const origin = Math.max(4, Math.min(innerHeight - bounds.height - 4,
+    start.top + (start.height - bounds.height) / 2));
+  Object.assign(flight.style, { left: start.left + "px", top: origin + "px", width: start.width + "px" });
+  document.body.append(flight);
+  row.classList.add("favorite-landing");
+  const initialScroll = scrollY;
+  // Aim toward the upper part of the viewport, exposing the section heading
+  // when practical. Do not scroll away from a destination already higher up.
+  const landingY = Math.min(innerHeight * .20, Math.max(16, origin - 84));
+  const targetTop = bounds.top >= 12 && bounds.top < landingY ? bounds.top : landingY;
+  const lastScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  const targetScroll = Math.min(lastScroll, Math.max(0, initialScroll + bounds.top - targetTop));
+  const distance = targetScroll - initialScroll;
+  const longTrip = Math.abs(distance) > innerHeight * 1.3;
+  let veil;
+  if (longTrip) {
+    // Crossfade past the middle instead of rushing through thousands of pixels.
+    veil = document.createElement("div");
+    veil.className = "favorite-travel-veil";
+    veil.ariaHidden = "true";
+    flight.before(veil);
+  }
+  const dy = bounds.top + initialScroll - targetScroll - origin;
+  const dx = bounds.left - start.left;
+  const duration = 490;
+  const animation = flight.animate([
+    { transform: "translate(0,0) scale(1.025)", width: start.width + "px", opacity: .98 },
+    { transform: `translate(${dx * .5}px,${dy * .48 - 14}px) scale(1.018)`, offset: .42 },
+    { transform: `translate(${dx}px,${dy}px) scale(1)`, width: bounds.width + "px" },
+  ], { duration, easing: "cubic-bezier(.3,.04,.17,1)", fill: "both" });
+  let frame = 0;
+  function cleanup() {
+    cancelAnimationFrame(frame);
+    animation.cancel();
+    flight.remove();
+    veil?.remove();
+    row.classList.remove("favorite-landing");
+    cancelFundFlight = null;
+    for (const name of ["wheel", "touchstart", "pointerdown", "keydown"])
+      window.removeEventListener(name, cleanup, true);
+  }
+  cancelFundFlight = cleanup;
+  for (const name of ["wheel", "touchstart", "pointerdown", "keydown"])
+    window.addEventListener(name, cleanup, { capture: true, passive: true });
+  function follow() {
+    const t = Math.min(1, Number(animation.currentTime) / duration);
+    let scroll = initialScroll + distance * t * t * (3 - 2 * t);
+    if (longTrip) {
+      const direction = Math.sign(distance);
+      scroll = t < .5 ? initialScroll + direction * 48 * (t / .5) ** 2
+        : targetScroll - direction * 72 * ((1 - t) / .5) ** 2;
+      veil.style.opacity = String(Math.max(0, Math.min(1, (t - .22) / .24, (.80 - t) / .26)));
+    }
+    window.scrollTo({ top: scroll, behavior: "instant" });
+    if (t < 1) frame = requestAnimationFrame(follow);
+    else {
+      cleanup();
+      row.animate([{ backgroundColor: "#eee4ca" }, { backgroundColor: "transparent" }],
+        { duration: 540, easing: "ease-out" });
+    }
+  }
+  frame = requestAnimationFrame(follow);
+}
 function filterControls(k, rows) {
   const c = categoryField(k);
   const names = {
@@ -699,11 +798,10 @@ function proposalTimeline(rows) {
 }
 function renderRows() {
   if (!document.querySelector("#list-area")) return;
+  cancelFundFlight?.();
   const found = filterList(listedRows, listKey);
-  if (listKey === "funds" && favoriteFunds.size) {
-    // Stable sorting retains the published ranking within each group.
-    found.sort((a, b) => Number(favoriteFunds.has(b.id)) - Number(favoriteFunds.has(a.id)));
-  }
+  const isFunds = listKey === "funds";
+  const ranked = isFunds ? found.filter(r => !favoriteFunds.has(r.id)) : found;
   document.querySelector("#list-area").innerHTML =
     (listKey === "history"
       ? yearChart(filterList(listedRows, listKey, true))
@@ -722,7 +820,8 @@ function renderRows() {
         "Export CSV</button>"
       : "") +
     '</div><div class="list">' +
-    found.slice(0, maxShown).map(listKey === "funds" ? fundRow : resultRow).join("") +
+    (isFunds && found.length ? fundGroups(found.filter(r => favoriteFunds.has(r.id)), ranked)
+      : found.slice(0, maxShown).map(resultRow).join("")) +
     (!found.length
       ? '<p class="empty">' +
         (listKey === "saved" && !listedRows.length
@@ -731,7 +830,7 @@ function renderRows() {
         "</p>"
       : "") +
     "</div>" +
-    (found.length > maxShown
+    (ranked.length > maxShown
       ? '<div class="load-wrap"><button class="action-btn" data-more>Show more results</button></div>'
       : "");
 }
@@ -949,6 +1048,7 @@ function knownRoute(k) {
 }
 async function render(keepState = false) {
   if (!catalog) return;
+  cancelFundFlight?.();
   scopeVersion++;
   clearTimeout(scopeTimer);
   const token = ++pageToken;
@@ -1081,6 +1181,8 @@ document.addEventListener("click", (event) => {
   }
   if (!el.closest(".nav-wrap") || el.matches("a")) closeMenus();
   if (el.hasAttribute("data-favorite-fund")) {
+    cancelFundFlight?.();
+    const start = el.closest(".fund-row").getBoundingClientRect();
     const id = el.dataset.favoriteFund;
     const adding = !favoriteFunds.has(id);
     if (adding) favoriteFunds.add(id);
@@ -1094,9 +1196,14 @@ document.addEventListener("click", (event) => {
       message += " This change applies to this session only.";
     }
     renderRows();
-    const focus = document.querySelector(`[data-favorite-fund="${CSS.escape(id)}"]`)
-      || document.querySelector("[data-favorite-fund]");
-    focus?.focus({ preventScroll: event.detail !== 0 });
+    const button = document.querySelector(`[data-favorite-fund="${CSS.escape(id)}"]`);
+    if (adding && button) {
+      button.focus({ preventScroll: true });
+      flyToFavorites(start, button.closest(".fund-row"));
+    } else {
+      const focus = button || document.querySelector("[data-favorite-fund]");
+      focus?.focus({ preventScroll: event.detail !== 0 });
+    }
     announce(message);
     return;
   }
@@ -1104,7 +1211,8 @@ document.addEventListener("click", (event) => {
     const previous = maxShown;
     maxShown += 40;
     renderRows();
-    document.querySelectorAll(".result")[previous]?.focus({ preventScroll: true });
+    const results = listKey === "funds" ? "#fund-ranked .result" : ".result";
+    document.querySelectorAll(results)[previous]?.focus({ preventScroll: true });
     return;
   }
   if (el.hasAttribute("data-listed")) {
