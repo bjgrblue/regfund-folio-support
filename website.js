@@ -7,8 +7,18 @@ const color = {
   orders: "#80648a",
   transactions: "#978144",
   history: "#846e54",
-  funds: "#567c76",
 };
+const fundAccent = new Map([
+  ["Equity", "#216548"],
+  ["Money market", "#006B70"],
+  ["Fixed income", "#315A8A"],
+  ["Private credit", "#934325"],
+  ["Municipal bonds", "#56651E"],
+  ["Mixed assets", "#714C85"],
+  ["Pooled funds", "#944665"],
+  ["Target date", "#865511"],
+  ["Cash and short-term", "#32697C"],
+]);
 const webIds = { rules: "rulemaking" };
 const labels = {
   home: "Research desk",
@@ -161,9 +171,12 @@ function sectionLabel(id) {
   return { orders: "Exemptive orders", transactions: "Transactions" }[id] || title(id);
 }
 function meta(r) {
+  const tone = r.section === "funds"
+    ? (fundAccent.get(r.category) ?? "#5D6467")
+    : (color[r.section] || "#52734e");
   return (
     '<span class="kind"><i class="dot" style="--tone:' +
-    (color[r.section] || "#52734e") +
+    tone +
     '"></i>' +
     e(sectionLabel(r.section)) +
     "</span>" +
