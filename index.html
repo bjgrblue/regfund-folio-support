@@ -8,7 +8,8 @@
       name="description"
       content="Research federal securities law, SEC rulemaking, fund transactions, and exemptive orders for registered funds and business development companies."
     />
-    <title>RegFund | Research desk</title>
+    <title>RegFund | U.S. registered fund law and SEC filings</title>
+    <link rel="canonical" href="https://regfund.org/" />
     <link rel="icon" href="./assets/regfund-mark.png" />
     <link
       rel="preload"
@@ -18,9 +19,9 @@
       crossorigin
     />
     <link rel="stylesheet" href="./styles.css?v=0f0a94627e7f" />
-    <script type="module" src="./website.js?v=16b0ebebeec6"></script>
+    <script type="module" src="./website.js?v=2c84a7a7903d"></script>
   </head>
-  <body>
+  <body class="is-home">
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
       <div class="mast-inner">
@@ -60,7 +61,31 @@
       </div>
       <nav id="mobile-nav" aria-label="Mobile navigation" hidden></nav>
     </header>
-    <main id="main" tabindex="-1"><div class="pending">Opening the research desk…</div></main>
+    <main id="main" tabindex="-1">
+      <section id="home" class="home-screen" aria-labelledby="home-title">
+        <div class="home-search">
+          <h1 id="home-title">
+            <img src="./assets/regfund-mark.png" width="84" height="84" alt="" />RegFund
+          </h1>
+          <p>
+            RegFund is an independent legal research library for attorneys working with U.S.
+            registered investment companies and business development companies. It connects federal
+            statutes and rules to SEC guidance, rulemaking, exemptive orders and fund filings.
+          </p>
+          <nav class="library-shortcuts" aria-labelledby="sources-title">
+            <h2 id="sources-title">Primary sources</h2>
+            <a href="https://www.govinfo.gov/app/details/COMPS-1879">Investment Company Act of 1940</a>
+            <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-270">1940 Act rules</a>
+            <a href="https://www.sec.gov/search-filings">EDGAR filings</a>
+          </nav>
+          <div id="catalog-error" hidden>
+            <p>Library search and browsing are temporarily unavailable.</p>
+            <button type="button" class="action-btn" data-retry>Try again</button>
+          </div>
+          <noscript><p>RegFund’s library search requires JavaScript.</p></noscript>
+        </div>
+      </section>
+    </main>
     <div class="sr-only" id="announce" role="status" aria-live="polite"></div>
     <footer>
       <div class="footer-inner">
@@ -73,6 +98,5 @@
         </nav>
       </div>
     </footer>
-    <noscript><p>Enable JavaScript to search the RegFund research library.</p></noscript>
   </body>
 </html>

@@ -1361,8 +1361,11 @@ async function refreshCatalog(force = false) {
       await render(hadEdition);
       if (hadEdition) announce("Research content updated.");
     } catch (err) {
-      if (!catalog) app.innerHTML = routeError();
-      else console.warn("Using the last loaded RegFund edition.", err);
+      if (!catalog) {
+        const notice = document.querySelector("#catalog-error");
+        if (notice) notice.hidden = false;
+        else app.innerHTML = routeError();
+      } else console.warn("Using the last loaded RegFund edition.", err);
     } finally {
       refreshJob = null;
     }
