@@ -521,6 +521,25 @@ main:focus {
   --shelf-color: #795d84;
   --shelf-paper: #ece4ee;
 }
+.beta-section {
+  border: 2px dotted #81958f;
+}
+.shelf-link.beta-section {
+  --shelf-color: #425c66;
+  --shelf-paper: #e3ebed;
+  padding-top: 2px;
+}
+.beta-label {
+  display: inline-block;
+  color: #415f61;
+  font: 600 10px/1.4 var(--sans);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.shelf-link .beta-label {
+  display: block;
+  margin-top: 2px;
+}
 @media (max-width: 780px) {
   .home-screen {
     min-height: calc(100svh - 145px);

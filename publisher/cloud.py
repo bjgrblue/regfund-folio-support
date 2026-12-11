@@ -22,6 +22,7 @@ STATIC = (
     "assets/credits.txt", "assets/fonts/DM-Sans-400.woff2", "assets/fonts/DM-Sans-600.woff2",
     "assets/fonts/Instrument-Serif-400.woff2", "assets/fonts/dmsans-OFL.txt",
     "assets/fonts/instrumentserif-OFL.txt",
+    "treatise/index.html", "treatise/treatise.css", "treatise/passages.js", "treatise/treatise.js",
 )
 STATE_FILES = (
     "transactions.json", "orders.json", "live/news.json", "Rulemaking/catalogue.json",

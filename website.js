@@ -61,6 +61,7 @@ const icons = {
   orders:
     "M12 2.8l2.5 2 3.3.1 1 3.1 2 2.6-1.4 3 .2 3.2-3 1.4-2.1 2.6-3.3-.7-3.2.7-2.2-2.6-3-1.4.3-3.2-1.4-3 2-2.6 1-3.1 3.3-.1z M8.2 11.9l2.5 2.7 5.2-5.5",
   saved: "M6 3.5h12v17l-6-4-6 4z",
+  treatise: "M3 5.5c3-.8 6-.5 9 1.3 2.4-1.5 5-2 8-1.5 M3 5.5v13.2c3.1-.8 6-.4 9 1.3 1.4-.9 2.7-1.4 4.2-1.6 M12 7v13 M15.4 13.3l4.8-4.8 1.9 1.9-4.8 4.8-2.5.7z",
   search: "M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M16 16l5 5",
   arrow: "M4 12h15 M14 7l5 5-5 5",
   chev: "M7 10l5 5 5-5",
@@ -106,6 +107,7 @@ const safeUrl = (raw) => {
   }
 };
 const href = (id, args = {}) => {
+  if (id === "treatise") return "./treatise/";
   const qs = new URLSearchParams(
     Object.entries(args).filter(([, v]) => v !== undefined && v !== null && String(v) !== ""),
   );
@@ -182,6 +184,9 @@ function citation(r) {
     (r.citation && r.authority && !r.citation.includes(r.authority) ? " (" + r.authority + ")" : "")
   );
 }
+function sectionCaption(id, caption) {
+  return e(caption) + (id === "treatise" ? ' <span class="beta-label">Beta</span>' : "");
+}
 function renderMenus() {
   const route = currentRoute(),
     active = route.key === "read" ? route.params.s : route.key;
@@ -198,14 +203,14 @@ function renderMenus() {
     (k === "history" && active === "proposals");
   const navLink = (k, t, cls, withIcon) =>
     '<a class="' +
-    cls +
+    (k === "treatise" ? "beta-section" : cls) +
     '" href="' +
     e(href(k)) +
     '"' +
     (isHere(k) ? ' aria-current="page"' : "") +
     ">" +
     (withIcon ? icon(k) : "") +
-    e(t) +
+    sectionCaption(k, t) +
     "</a>";
   document.querySelector("#topnav").innerHTML =
     primary.map(([k, t]) => navLink(k, t, "nav-item", false)).join("") +
@@ -303,8 +308,8 @@ function home() {
     .map(({ id, title: caption }) =>
       link(
         id,
-        `<span class="shelf-icon">${icon(id)}</span><span>${e(caption)}</span>`,
-        "shelf-link",
+        `<span class="shelf-icon">${icon(id)}</span><span>${sectionCaption(id, caption)}</span>`,
+        id === "treatise" ? "shelf-link beta-section" : "shelf-link",
       ),
     )
     .join("");
@@ -1183,7 +1188,11 @@ async function refreshCatalog(force = false) {
       const hadEdition = Boolean(catalog);
       catalog = next;
       readCache = new Map();
-      menuEntries = next.navigation.map((x) => ({ id: webIds[x.id] || x.id, title: x.title }));
+      // The treatise is a separate web reader. Keep it at the end of the browser navigation.
+      menuEntries = next.navigation
+        .filter((x) => x.id !== "treatise")
+        .map((x) => ({ id: webIds[x.id] || x.id, title: x.title }));
+      menuEntries.push({ id: "treatise", title: "Open Source Treatise" });
       await render(hadEdition);
       if (hadEdition) announce("Research content updated.");
     } catch (err) {
