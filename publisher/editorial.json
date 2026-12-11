@@ -58,9 +58,9 @@
     },
     "topFunds.json": {
       "bytes": 78492,
-      "sha256": "36e3c6e5e70e83a76f5a90fcbd8d6de2d7a41d2b2889beda3ac8b360295c50f5"
+      "sha256": "1a06f86b670110ddbca0b55d0574746b98a9059089ddfcb761dba04e9f87e5c4"
     }
   },
-  "revision": "d18ea37b11bd12396db4e779f37b1d9583ba66654556db421c495d76ad1aa048",
+  "revision": "bac9463143e0953030e5496c8f6f1f6fbee57d6b087e9ae3562d8a9b7d173c62",
   "schema": 1
 }
