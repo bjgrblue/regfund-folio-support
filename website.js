@@ -53,7 +53,7 @@ const descriptions = {
   filings:
     "Open the SEC’s filing search for a mutual fund, closed-end fund, or business development company.",
   funds:
-    "Find 150 mutual funds, 50 closed-end funds, and 50 BDCs ranked within each vehicle by reported net assets.",
+    "Browse mutual funds, closed-end funds and BDCs ranked within each vehicle by reported net assets.",
   transactions:
     "Follow fund mergers and reorganizations through announcements, proxy statements, and related filings.",
   orders: "Read granted relief through the underlying applications, notices, and final orders.",
@@ -891,6 +891,13 @@ function mountList(k, rows) {
   listedRows = rows;
   const target = document.querySelector("#results");
   if (!target) return;
+  if (k === "funds") {
+    const counts = new Map();
+    for (const fund of rows) counts.set(fund.vehicle, (counts.get(fund.vehicle) || 0) + 1);
+    const lead = app.querySelector(".page-intro .page-lead");
+    if (lead) lead.textContent =
+      `Browse ${num(counts.get("Mutual fund"))} mutual funds, ${num(counts.get("CEF"))} closed-end funds and ${num(counts.get("BDC"))} BDCs ranked within each vehicle by reported net assets.`;
+  }
   target.innerHTML = filterControls(k, rows) + '<div id="list-area"></div>';
   target
     .querySelectorAll('select[data-filter="section"] option[value]:not([value=""])')
