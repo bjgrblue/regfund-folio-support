@@ -21,45 +21,8 @@ BASE = "https://" + HOST
 NY = ZoneInfo("America/New_York")
 FEEDS = ("rulemaking", "orders", "transactions", "news")
 READERS = FEEDS + ("sources", "forms", "regulations", "authorities", "history")
-# Keep these selection filters aligned with the website's practice-centers.mjs.
-TOPICS = {
-    "interval-funds": r"interval funds?|23c-3\b",
-    "tender-offer-funds": r"tender offer funds?|issuer tender offers?|13e-4\b|schedule to\b",
-    "bdc-co-investment": r"co[- ]?invest(?:ment|ing)",
-    "closed-end-fund-share-classes": r"multiple share class(?:es)?|18f-3\b",
-    "fund-mergers": r"fund mergers?|17a-8\b|form n-14\b",
-    "rule-18f-4": r"18f-4\b|derivatives risk management|use of derivatives by registered",
-    "rule-2a-5": r"2a-5\b|31a-4\b|fair value determinations?|fund valuation",
-    "sec-filing-requirements": r"EDGAR filer manual|form (?:N-(?:1A|2|14|PORT|CEN|CSR|PX|MFP|RN|23c-3)|10-[KQ]|8-K)\b",
-}
-GRANTS = {"bdc-co-investment": ("Co-investment", "BDC"),
-          "closed-end-fund-share-classes": ("Multiple share classes", "CEF")}
-
-
 def fields(row, names):
     return tuple(row.get(key) for key in names.split())
-
-
-def topic_items(rows, slug):
-    result = []
-    def select(items, limit=None, grants=False):
-        for r in sorted(items, key=lambda row: row.get("date", ""), reverse=True)[:limit]:
-            result.append(fields(r, "id title date stage kind citation") + (r.get("links") if grants else None,))
-    def matches(row):
-        return re.search(TOPICS[slug], " ".join(row.get(k) or "" for k in ("title", "formalTitle", "summary")), re.I)
-    if slug in GRANTS:
-        kind, vehicle = GRANTS[slug]
-        select((r for r in rows["orders"] if r["kind"] == kind and vehicle in r["vehicles"]
-                and any(re.match(r"final order\b", link["title"], re.I) and
-                        re.match(r"https://(?:www\.)?sec\.gov/", link["url"])
-                        for link in r["links"])), grants=True)
-    elif slug == "fund-mergers":
-        select(rows["transactions"], 10)
-    select((r for r in rows["rulemaking"] if matches(r)), 5)
-    if slug not in GRANTS:
-        select((r for r in rows["news"] if matches(r) and
-                not re.fullmatch("(proposed|final) rule", r["kind"], re.I)), 4)
-    return result
 
 
 def weekly_items(rows, today):
@@ -156,9 +119,6 @@ def changed_paths(old, new, since, today):
     for section in a:
         if listing(a[section]) != listing(b[section]):
             paths.add("/" + section + "/")
-    for slug in TOPICS:
-        if topic_items(a, slug) != topic_items(b, slug):
-            paths.add("/topics/" + slug + "/")
     if list(weekly_items(a, since)) != list(weekly_items(b, today)):
         paths.add("/this-week/")
     def coverage(catalog):

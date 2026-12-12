@@ -56,7 +56,7 @@ class ChangeTests(unittest.TestCase):
                 "authorities": [row("authorities", "../saved")]}
         self.assertEqual(self.compare(rows, rows), set())
         self.assertEqual(self.compare({}, rows), {
-            "/news/", "/activity/", "/this-week/", "/topics/interval-funds/", "/read/news/news%3AA/",
+            "/news/", "/activity/", "/this-week/", "/read/news/news%3AA/",
             "/funds/", "/filings/", "/forms/", "/read/forms/form-n-1a/", "/authorities/", "/regulations/"})
 
     def test_real_reader_diffs_and_source_representatives(self):
@@ -72,8 +72,7 @@ class ChangeTests(unittest.TestCase):
     def test_specific_order_tracker(self):
         grant = row("orders", "orders:812-100", kind="Co-investment", vehicles=["BDC"],
                     links=[{"url": "https://www.sec.gov/example.pdf", "title": "Final order"}])
-        expected = {"/activity/", "/this-week/", "/orders/", "/read/orders/orders%3A812-100/",
-                    "/topics/bdc-co-investment/"}
+        expected = {"/activity/", "/this-week/", "/orders/", "/read/orders/orders%3A812-100/"}
         self.assertEqual(self.compare({}, {"orders": [grant]}), expected)
         self.assertEqual(self.compare({"orders": [grant]}, {}), expected)
         self.assertNotIn("/topics/bdc-co-investment/", self.compare({}, {"orders": [dict(grant, links=[])]}))
@@ -84,7 +83,7 @@ class ChangeTests(unittest.TestCase):
         old = {"rulemaking": [rule]}
         self.assertEqual(self.compare(old, old), set())
         self.assertEqual(self.compare(old, {}, TODAY - timedelta(days=1)),
-                         {"/rulemaking/", "/activity/", "/proposals/", "/read/rulemaking/r/", "/topics/rule-18f-4/"})
+                         {"/rulemaking/", "/activity/", "/proposals/", "/read/rulemaking/r/"})
         news = {"news": [row("news", "news:1", date="2026-12-04")]}
         self.assertEqual(self.compare(news, news, TODAY - timedelta(days=1)), {"/this-week/"})
 
