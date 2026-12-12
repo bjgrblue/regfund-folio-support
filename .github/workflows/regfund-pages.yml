@@ -15,6 +15,8 @@ jobs:
   assemble:
     runs-on: macos-15-intel
     timeout-minutes: 45
+    outputs:
+      edition: ${{ steps.edition.outputs.sha }}
     permissions:
       contents: write
     env:
@@ -55,6 +57,7 @@ jobs:
             git push origin HEAD:refs/heads/regfund-inventory
           fi
       - name: Publish the same research edition for ChatGPT Sites
+        id: edition
         shell: bash
         run: |
           set -euo pipefail
@@ -75,7 +78,38 @@ jobs:
           if ! git -C "$delivery" diff --cached --quiet; then
             git -C "$delivery" -c user.name='RegFund publisher' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Publish the validated RegFund research edition'
             git -C "$delivery" push origin HEAD:refs/heads/regfund-data
+            if [[ -n "$remote_ref" ]]; then
+              echo "sha=$(git -C "$delivery" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            fi
           fi
+  indexnow:
+    needs: assemble
+    if: needs.assemble.outputs.edition != '' && github.repository == 'bjgrblue/regfund-folio-support' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: publisher/indexnow.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.assemble.outputs.edition }}
+          path: edition
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Compare published editions and notify IndexNow of changed public pages
+        env:
+          REGFUND_INDEXNOW_KEY: ${{ secrets.REGFUND_INDEXNOW_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir previous
+          git -C edition archive HEAD^ data/catalog.json data/sections data/reader | tar -xf - -C previous
+          python3 publisher/indexnow.py previous edition --since "$(git -C edition show -s --format=%cI HEAD^)" --send
   deploy:
     needs: assemble
     runs-on: ubuntu-latest

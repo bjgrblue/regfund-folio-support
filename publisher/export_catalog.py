@@ -112,6 +112,37 @@ class ReaderHTML(HTMLParser):
             self.output.append(escape(value, quote=False))
 
 
+def release_dates(text, stage, page, issued):
+    """Use only an explicit calendar date in the official release's DATES field."""
+    if not re.fullmatch(r"https://www\.sec\.gov/rules-regulations/[a-zA-Z0-9/-]+", page):
+        return []
+    front = " ".join(text[:12000].replace("\0", " ").split())
+    match = re.search(r"\bDATES: (.{1,1300}?)(?= (?:ADDRESSES|FOR FURTHER INFORMATION CONTACT|SUPPLEMENTARY INFORMATION):)", front)
+    if not match:
+        return []
+    field = match[1]
+    # Leave ranges, placeholders, exceptions and staggered schedules to the reader.
+    if re.search(r"\[|\b(?:except|unless|earlier|later|whichever|different|extended)\b", field, re.I):
+        return []
+    rules = {
+        "Proposed": ("comments", r"Comments (?:should|must) be (?:submitted|received) (?:on or before|by) "),
+        "Adopted": ("effective", r"(?:Effective date: |This rule is effective (?:on )?|are effective |Effective )")
+    }
+    if stage not in rules:
+        return []
+    kind, prefix = rules[stage]
+    dates = re.findall(r"\b" + prefix + r"([A-Z][a-z]+ [0-9]{1,2}, 20[0-9]{2})\.(?= |$)", field)
+    if len(dates) != 1 or (stage == "Adopted" and re.search(r"compliance date", field, re.I)):
+        return []
+    try:
+        day = datetime.strptime(dates[0], "%B %d, %Y").date()
+    except ValueError:
+        return []
+    if day < issued:
+        return []
+    return [{"kind": kind, "date": day.isoformat(), "url": page}]
+
+
 class Catalog:
     def __init__(self, resources, output, as_of):
         self.resources = resources
@@ -264,6 +295,12 @@ class Catalog:
                                    suggested=bool(reasons) and r["id"] not in vehicles,
                                    vehicles=[VEHICLES.get(k, k) for k in reasons], tags=r["numbers"],
                                    links=refs, source="SEC", labels=labels(**{"Release numbers": ", ".join(r["numbers"])}))
+            for text in texts:
+                if text.startswith("Release\n\n"):
+                    dates = release_dates(text, r["stage"], r["page"], issued)
+                    if dates:
+                        rec["milestones"] = dates
+                    break
             if texts or reasons:
                 body = "\n\n".join(texts)
                 self.add_body(idx, tokens(body))
