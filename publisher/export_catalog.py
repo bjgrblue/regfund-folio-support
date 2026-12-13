@@ -312,10 +312,12 @@ class Catalog:
         self.metadata["newsFailed"] = edition.get("failed", [])
         for r in sorted(edition["items"], key=lambda item: item["day"], reverse=True):
             summary = r.get("summary") or ""
-            self.record("news", "news:" + digest(r["url"].encode()), summary or r["title"], r["kind"], r["url"],
+            self.record("news", "news:" + digest(r["url"].encode()), r.get("headline") or r["title"], r["kind"], r["url"],
                         summary, date=r["day"], formalTitle=r["title"], vehicles=[VEHICLES.get(k,k) for k in r.get("vehicles",[])],
                         source=r["source"], listedVehicles=[VEHICLES.get(k,k) for k in r.get("listedVehicles",[])],
-                        listedReason=r.get("listedReason",""), labels=labels(Publisher=r["source"]))
+                        listedReason=r.get("listedReason",""), newsType=r.get("newsType", r["kind"]),
+                        labels=labels(Publisher=r["source"], **r.get("newsLabels", {})),
+                        links=[link(x["title"], x["url"]) for x in r.get("newsLinks", [])])
 
     def amendments(self):
         a = self.read("amendments")

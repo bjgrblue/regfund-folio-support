@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 
+import news_briefs
 import publish_edition
 import refresh_forms
 
@@ -71,6 +72,9 @@ def inventory(source, target):
         dest = target / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / name, dest)
+    saved_news = source / news_briefs.CACHE
+    if saved_news.is_file():
+        shutil.copyfile(regular(saved_news), target / saved_news.name)
     saved_forms = source / "forms.json"
     if saved_forms.exists():
         refresh_forms.check_catalog(read(saved_forms))
@@ -185,6 +189,7 @@ def run(args):
             cmd.append("--offline")
         subprocess.run(cmd, env=env, check=True)
         subprocess.run([sys.executable, str(PUBLISHER / "merge_archive.py"), str(merged), str(live)], check=True)
+        news_briefs.refresh(merged, live, args.offline)
         refresh_forms.refresh(merged, live, args.offline)
         data = public / "data"
         subprocess.run([sys.executable, str(PUBLISHER / "export_catalog.py"), "--resources", str(merged),
